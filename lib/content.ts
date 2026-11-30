@@ -510,6 +510,23 @@ export function getProperty(slug: string): Property | undefined {
   return properties.find((p) => p.slug === slug);
 }
 
+// Indicative "from" nightly rates — each home's low-season nightly floor from
+// the OwnerRez calendar (pulled 2026-11-29). Shown as "From $X / night"; the
+// exact price for a guest's dates always comes from the booking widget. Refresh
+// these periodically (OwnerRez /v2/calendar/{property_id}).
+export const fromNightly: Record<string, number> = {
+  "ocean-peak-ridge": 208,
+  "searenity-now": 299,
+  "heron-house": 199,
+  americana: 249,
+  "americanas-paris-suite": 99,
+  "barefoot-bungalow": 199,
+  "barefoot-carriage-house": 89,
+  "barefoot-bungalow-and-carriage-house": 299,
+  "beach-bungalow-by-the-sea": 179,
+  "ebb-and-flow": 249,
+};
+
 // OwnerRez "combo" listings — book two adjoining units together. Surfaced by the
 // portfolio search widget; kept here for optional per-home cross-links later.
 export const combos: OwnerRezWidgetConfig[] = [

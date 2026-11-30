@@ -1,11 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
-import type { Property } from "@/lib/content";
+import { type Property, fromNightly } from "@/lib/content";
 
 const num = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 
 // Shared home card used by the homes grid and the area landing pages.
 export default function PropertyCard({ p }: { p: Property }) {
+  const price = fromNightly[p.slug];
   return (
     <Link
       href={`/homes/${p.slug}`}
@@ -33,9 +34,19 @@ export default function PropertyCard({ p }: { p: Property }) {
           <span>{num(p.stats.bathrooms)} ba</span>
         </div>
         <p className="mt-3 text-sm leading-relaxed text-[var(--foreground)]/80">{p.blurb}</p>
-        <span className="mt-4 inline-block text-sm font-semibold text-[var(--sand-600)] transition group-hover:text-[var(--sea)]">
-          View home &amp; book →
-        </span>
+        <div className="mt-4 flex items-center justify-between gap-3">
+          {price ? (
+            <span className="text-sm font-semibold text-[var(--sea)]">
+              From ${price}
+              <span className="font-normal text-[var(--muted)]"> / night</span>
+            </span>
+          ) : (
+            <span />
+          )}
+          <span className="text-sm font-semibold text-[var(--sand-600)] transition group-hover:text-[var(--sea)]">
+            View home &amp; book →
+          </span>
+        </div>
       </div>
     </Link>
   );

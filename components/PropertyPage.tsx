@@ -5,7 +5,7 @@ import OwnerRezWidget from "@/components/OwnerRezWidget";
 import Reviews from "@/components/Reviews";
 import Footer from "@/components/Footer";
 import LocationMap from "@/components/LocationMap";
-import { type Property } from "@/lib/content";
+import { type Property, fromNightly } from "@/lib/content";
 import { getReviews, reviewMatchesHome } from "@/lib/reviews";
 
 function Icon({ name }: { name: string }) {
@@ -36,6 +36,7 @@ const propertyLinks = [
 export default async function PropertyPage({ property }: { property: Property }) {
   const { stats } = property;
   const heroPhoto = property.photos[0]?.file ?? property.card;
+  const price = fromNightly[property.slug];
 
   const { average, count, reviews } = await getReviews();
   const homeReviews = reviews.filter((r) => reviewMatchesHome(r.property, property.name));
@@ -61,6 +62,12 @@ export default async function PropertyPage({ property }: { property: Property })
             <span>{stats.bedrooms} {stats.bedrooms === 1 ? "bedroom" : "bedrooms"}</span>
             <span className="h-1 w-1 rounded-full bg-white/40" />
             <span>{num(stats.bathrooms)} bath{stats.bathrooms === 1 ? "" : "s"}</span>
+            {price ? (
+              <>
+                <span className="h-1 w-1 rounded-full bg-white/40" />
+                <span className="font-semibold text-white">From ${price} / night</span>
+              </>
+            ) : null}
           </div>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <a href="#book" className="rounded-full bg-[var(--sand)] px-8 py-3.5 font-semibold text-white shadow-lg transition hover:bg-[var(--sand-600)]">Check availability</a>
@@ -142,6 +149,13 @@ export default async function PropertyPage({ property }: { property: Property })
         <p className="mx-auto mt-5 max-w-xl text-[var(--muted)]">
           Enter your dates to see the price, then book instantly or send an inquiry — all handled securely through our reservation system.
         </p>
+
+        {price ? (
+          <p className="mt-6 font-display text-2xl text-[var(--sea)]">
+            From <span className="font-semibold">${price}</span> / night
+            <span className="ml-2 align-middle text-sm font-sans text-[var(--muted)]">· rates vary by date &amp; season</span>
+          </p>
+        ) : null}
 
         <div className="mx-auto mt-10 flex w-full max-w-md justify-center rounded-2xl border border-[var(--border)] bg-white p-4 shadow-sm sm:p-6">
           <OwnerRezWidget widget={property.ownerRez} />
