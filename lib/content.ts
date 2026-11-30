@@ -437,6 +437,30 @@ export const properties: Property[] = [
     photos: gallery("barefoot-carriage-house", 18, "Barefoot Carriage House"),
   },
   {
+    slug: "barefoot-bungalow-and-carriage-house",
+    name: "Barefoot Bungalow & Carriage House",
+    location: "Oregon Coast",
+    headline: "Book the whole property — the Barefoot Bungalow plus its private Carriage House, sleeping up to 10.",
+    blurb: "The full Barefoot property — bungalow + carriage house, two hot tubs, room for 10.",
+    card: "homes/barefoot-bungalow.jpg",
+    mapQuery: "44.8610153,-124.0409007",
+    description: [
+      "Reserve the entire Barefoot property — the spacious Barefoot Bungalow together with its private Carriage House next door — for your whole group. With room for up to ten across four bedrooms and three and a half baths, it's made for families and friends who want to be close but still have space of their own.",
+      "The main Bungalow brings an open floor plan, a fully equipped kitchen, a gas fireplace, and a main-floor king suite with a claw-foot soaking tub; upstairs are two more bedrooms with flexible sleeping. The attached Carriage House adds a cozy retreat for two with its own entrance, deck, and kitchenette. Two private hot tubs, beach toys, and a grill round it out, and you're a three-minute stroll from the sand on seven miles of Oregon coastline.",
+    ],
+    stats: { sleeps: 10, bedrooms: 4, bathrooms: 3.5 },
+    amenities: ["Sleeps up to 10", "Two private hot tubs", "4 bedrooms · 3.5 baths", "Full kitchen + carriage-house kitchenette", "Gas fireplace", "Claw-foot soaking tub", "Private entrances", "Beach toys", "Gas grill", "Washer & dryer", "3-minute walk to the beach", "Fast Wi-Fi", "Free parking", "Linens & towels"],
+    ownerRez: {
+      propertyId: "2e1729c20ef543569caf23753f1d69e5",
+      widgetId: "aca3cfd938ba418ea10894696ed94ad8",
+      widgetType: "Barefoot Bungalow & Carriage House Popup - Booking/Inquiry",
+    },
+    photos: [
+      ...gallery("barefoot-bungalow", 24, "Barefoot Bungalow"),
+      ...gallery("barefoot-carriage-house", 18, "Barefoot Carriage House"),
+    ],
+  },
+  {
     slug: "beach-bungalow-by-the-sea",
     name: "Beach Bungalow…by the Sea",
     location: "Oregon Coast",
