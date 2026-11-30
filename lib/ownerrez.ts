@@ -88,6 +88,32 @@ function authHeader(): string | null {
   return "Basic " + Buffer.from(`${USERNAME}:${token}`).toString("base64");
 }
 
+// Starts a guest booking from the on-page rate calendar: creates a quote for
+// the chosen dates and returns its public booking page (payment_form), where
+// the guest reviews the price and books or sends an inquiry. Website-initiated
+// quotes share one placeholder contact so they don't each mint a new guest, and
+// they hold no dates and expire on the property's default. Returns null on any
+// failure so the caller can fall back to the plain booking form.
+const WEBSITE_GUEST_EMAIL = "website-quotes@stepawaylodging.com";
+export async function startBooking(slug: string, arrival: string, departure: string, adults = 2): Promise<string | null> {
+  const id = PROPERTY_IDS[slug];
+  const auth = authHeader();
+  if (!id || !auth || nightsBetween(arrival, departure) <= 0) return null;
+  try {
+    const guestId = await findOrCreateGuest(auth, WEBSITE_GUEST_EMAIL, "Website Visitor", null);
+    if (!guestId) return null;
+    const res = await orFetch(`/v2/quotes`, auth, {
+      method: "POST",
+      body: JSON.stringify({ property_id: id, arrival, departure, adults, generate_charges: true, hold_dates: false, guest_id: guestId }),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { payment_form?: string };
+    return data.payment_form ?? null;
+  } catch {
+    return null;
+  }
+}
+
 // One night on the rate calendar: the nightly price and whether it's open.
 export type RateDay = { date: string; price: number | null; available: boolean };
 

@@ -167,13 +167,15 @@ export default function RateCalendar({ slug, ownerRez }: { slug: string; ownerRe
 
   const nights = arrival && departure ? nightsBetween(arrival, departure) : 0;
 
-  // Where "start a booking" goes. With a direct-booking token we deep-link to a
-  // date-pre-filled quote; otherwise we open the property's booking/inquiry form.
+  // Where "start a booking" goes, with the picked dates carried through. Homes
+  // with a direct-booking token deep-link straight to OwnerRez's pre-filled
+  // quote (no record until the guest acts); the rest go through /api/book, which
+  // creates the quote for the dates and forwards to its booking page.
   const bookingUrl =
     arrival && departure
       ? ownerRez.bookingToken
         ? `https://booking.ownerrez.com/request?property=${ownerRez.bookingToken}&arrival=${arrival}&departure=${departure}&adults=2`
-        : `https://app.ownerrez.com/widgets/${ownerRez.widgetId}?view=form&propertyKey=${ownerRez.propertyId ?? ""}`
+        : `/api/book?slug=${encodeURIComponent(slug)}&arrival=${arrival}&departure=${departure}`
       : null;
 
   return (
@@ -249,13 +251,9 @@ export default function RateCalendar({ slug, ownerRez }: { slug: string; ownerRe
               rel="noopener noreferrer"
               className="inline-block rounded-full bg-[var(--sand)] px-8 py-3.5 font-semibold text-white shadow-sm transition hover:bg-[var(--sand-600)]"
             >
-              {ownerRez.bookingToken ? "See price & book these dates →" : "Request these dates →"}
+              See price &amp; book these dates →
             </a>
-            <p className="text-xs text-[var(--muted)]">
-              {ownerRez.bookingToken
-                ? "Opens your quote for these exact dates — book instantly or send an inquiry."
-                : "Opens the booking form — confirm these dates to book or send an inquiry."}
-            </p>
+            <p className="text-xs text-[var(--muted)]">Opens your quote for these exact dates — book instantly or send an inquiry.</p>
           </div>
         )}
       </div>
