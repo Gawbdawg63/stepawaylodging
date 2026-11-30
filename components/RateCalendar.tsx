@@ -96,6 +96,7 @@ export default function RateCalendar({ slug, ownerRez }: { slug: string; ownerRe
   const [failed, setFailed] = useState(false);
   const [arrival, setArrival] = useState<string | null>(null);
   const [departure, setDeparture] = useState<string | null>(null);
+  const [monthOffset, setMonthOffset] = useState(0); // which 2-month window is shown
 
   useEffect(() => {
     let active = true;
@@ -135,8 +136,19 @@ export default function RateCalendar({ slug, ownerRez }: { slug: string; ownerRe
 
   const now = new Date();
   const todayIso = iso(now.getFullYear(), now.getMonth(), now.getDate());
-  const months = [0, 1].map((offset) => {
-    const base = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+
+  // Furthest month we can page to, from the last date the API returned.
+  const lastDate = (days ?? []).reduce((m, d) => (d.date > m ? d.date : m), "");
+  const maxOffset = (() => {
+    if (!lastDate) return 0;
+    const [ly, lm] = lastDate.split("-").map(Number);
+    const diff = (ly - now.getFullYear()) * 12 + (lm - 1 - now.getMonth());
+    return Math.max(0, diff - 1); // the last pair starts one month before the final month
+  })();
+  const offset = Math.min(monthOffset, maxOffset);
+
+  const months = [offset, offset + 1].map((o) => {
+    const base = new Date(now.getFullYear(), now.getMonth() + o, 1);
     return { year: base.getFullYear(), month: base.getMonth() };
   });
 
@@ -166,6 +178,31 @@ export default function RateCalendar({ slug, ownerRez }: { slug: string; ownerRe
 
   return (
     <div>
+      {/* Month paging */}
+      <div className="mb-5 flex items-center justify-between">
+        <button
+          type="button"
+          onClick={() => setMonthOffset((o) => Math.max(0, o - 2))}
+          disabled={offset === 0}
+          className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--sea)] transition hover:bg-[var(--sea-100)] disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
+          aria-label="Earlier months"
+        >
+          ‹ Earlier
+        </button>
+        <span className="text-sm font-medium text-[var(--muted)]">
+          {MONTH_NAMES[months[0].month].slice(0, 3)}–{MONTH_NAMES[months[1].month].slice(0, 3)} {months[1].year}
+        </span>
+        <button
+          type="button"
+          onClick={() => setMonthOffset((o) => Math.min(maxOffset, o + 2))}
+          disabled={offset >= maxOffset}
+          className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--sea)] transition hover:bg-[var(--sea-100)] disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
+          aria-label="Later months"
+        >
+          Later ›
+        </button>
+      </div>
+
       <div className="grid gap-8 sm:grid-cols-2">
         {months.map((mo) => (
           <MonthGrid

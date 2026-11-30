@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
 
   const today = new Date();
   const end = new Date(today);
-  end.setDate(end.getDate() + 80);
+  end.setDate(end.getDate() + 400); // ~13 months so the calendar can page forward
   const iso = (d: Date) => d.toISOString().slice(0, 10);
 
   const days = await getRateCalendar(slug, iso(today), iso(end));
