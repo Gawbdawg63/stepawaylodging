@@ -2,6 +2,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Gallery from "@/components/Gallery";
 import OwnerRezWidget from "@/components/OwnerRezWidget";
+import RateCalendar from "@/components/RateCalendar";
 import Reviews from "@/components/Reviews";
 import Footer from "@/components/Footer";
 import LocationMap from "@/components/LocationMap";
@@ -143,6 +144,24 @@ export default async function PropertyPage({ property }: { property: Property })
       )}
 
       {/* PRICE + BOOK */}
+      {/* RATES & AVAILABILITY — per-night prices from the live OwnerRez calendar */}
+      <section id="rates" className="scroll-mt-20 bg-white">
+        <div className="mx-auto max-w-4xl px-5 py-20 sm:py-24">
+          <div className="mb-10 text-center">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--sand-600)]">Rates &amp; availability</p>
+            <h2 className="mt-2 font-display text-3xl text-[var(--sea)] sm:text-4xl">Nightly prices at a glance</h2>
+            {price ? (
+              <p className="mx-auto mt-4 max-w-xl text-[var(--muted)]">
+                Starting from <span className="font-semibold text-[var(--sea)]">${price} / night</span> — see the price for each open date below, then book your exact dates.
+              </p>
+            ) : (
+              <p className="mx-auto mt-4 max-w-xl text-[var(--muted)]">See the nightly price for each open date, then book your exact dates.</p>
+            )}
+          </div>
+          <RateCalendar slug={property.slug} />
+        </div>
+      </section>
+
       <section id="book" className="mx-auto max-w-3xl px-5 py-20 text-center sm:py-24">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--sand-600)]">Reserve your stay</p>
         <h2 className="mt-2 font-display text-3xl text-[var(--sea)] sm:text-4xl">Check dates & book {property.name}</h2>

@@ -17,6 +17,7 @@ const PROPERTY_IDS: Record<string, number> = {
   "americanas-paris-suite": 469208,
   "barefoot-bungalow": 426113,
   "barefoot-carriage-house": 469209,
+  "barefoot-bungalow-and-carriage-house": 426114,
   "beach-bungalow-by-the-sea": 426115,
   "ebb-and-flow": 426116,
 };
@@ -85,6 +86,32 @@ function authHeader(): string | null {
   const token = process.env.OWNERREZ_TOKEN?.trim();
   if (!token) return null;
   return "Basic " + Buffer.from(`${USERNAME}:${token}`).toString("base64");
+}
+
+// One night on the rate calendar: the nightly price and whether it's open.
+export type RateDay = { date: string; price: number | null; available: boolean };
+
+// Per-night rates + availability for a home over a date window, for the
+// on-page price calendar. Returns [] when the token is unset or OwnerRez errors
+// (the calendar then renders its own "unavailable" state rather than throwing).
+export async function getRateCalendar(slug: string, from: string, to: string): Promise<RateDay[]> {
+  const id = PROPERTY_IDS[slug];
+  const auth = authHeader();
+  if (!id || !auth) return [];
+  try {
+    const res = await orFetch(`/v2/calendar/${id}?from=${from}&to=${to}`, auth);
+    if (!res.ok) return [];
+    const data = (await res.json()) as {
+      days?: { date: string; rate?: { amount?: number }; status?: string }[];
+    };
+    return (data.days ?? []).map((d) => ({
+      date: d.date,
+      price: typeof d.rate?.amount === "number" ? d.rate.amount : null,
+      available: d.status === "available",
+    }));
+  } catch {
+    return [];
+  }
 }
 
 type Charge = { amount?: number };
