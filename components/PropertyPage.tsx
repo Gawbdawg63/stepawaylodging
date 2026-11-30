@@ -158,7 +158,7 @@ export default async function PropertyPage({ property }: { property: Property })
               <p className="mx-auto mt-4 max-w-xl text-[var(--muted)]">See the nightly price for each open date, then book your exact dates.</p>
             )}
           </div>
-          <RateCalendar slug={property.slug} />
+          <RateCalendar slug={property.slug} ownerRez={property.ownerRez} />
         </div>
       </section>
 

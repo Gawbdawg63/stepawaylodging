@@ -114,6 +114,10 @@ export type OwnerRezWidgetConfig = {
   propertyId?: string; // omitted for the portfolio search widget
   widgetId: string;
   widgetType: string;
+  // OwnerRez direct-booking token (the orp… value from a property's public
+  // booking link). When set, the rate calendar deep-links to a date-pre-filled
+  // quote; without it, it opens the booking form for the guest to enter dates.
+  bookingToken?: string;
 };
 
 export type Photo = { file: string; alt: string }; // `file` is a path under /public
@@ -191,6 +195,7 @@ export const properties: Property[] = [
       propertyId: "41ae2cd1cf4f432f94e601afba465119",
       widgetId: "1b6847fcb0cb4357b9e1224a43beb570",
       widgetType: "Ocean Peek Ridge Popup - Booking/Inquiry",
+      bookingToken: "orp5b7506fx",
     },
     photos: [
       { file: "photos/photo-01.jpg", alt: "Open living room with vaulted ceiling and ocean-view windows" },
@@ -305,6 +310,7 @@ export const properties: Property[] = [
       propertyId: "85087afe85e04654a65c2fb8f9c3cb8d",
       widgetId: "9e0d9fbd148d443a894630255f4cb925",
       widgetType: "Heron House Popup - Booking/Inquiry",
+      bookingToken: "orp5b7adbax",
     },
     photos: [
       { file: "homes/heron-house/01.jpg", alt: "Sunny wraparound deck with Adirondack seating and a view toward the water" },
