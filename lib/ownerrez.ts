@@ -125,7 +125,26 @@ export async function getRateCalendar(slug: string, from: string, to: string): P
   const auth = authHeader();
   if (!id || !auth) return [];
   try {
-    const res = await orFetch(`/v2/calendar/${id}?from=${from}&to=${to}`, auth);
+    // Respect the home's advance-booking window: some homes only take bookings a
+    // limited number of days out (e.g. 60), so don't offer dates they can't book.
+    let effectiveTo = to;
+    try {
+      const propRes = await orFetch(`/v2/properties/${id}`, auth);
+      if (propRes.ok) {
+        const prop = (await propRes.json()) as { rules?: { max_days_before_arrival?: number } };
+        const maxDays = prop.rules?.max_days_before_arrival;
+        if (typeof maxDays === "number" && maxDays > 0) {
+          const cap = new Date(from + "T00:00:00");
+          cap.setDate(cap.getDate() + maxDays);
+          const capIso = cap.toISOString().slice(0, 10);
+          if (capIso < to) effectiveTo = capIso;
+        }
+      }
+    } catch {
+      // Property lookup is best-effort; fall back to the full window.
+    }
+
+    const res = await orFetch(`/v2/calendar/${id}?from=${from}&to=${effectiveTo}`, auth);
     if (!res.ok) return [];
     const data = (await res.json()) as {
       days?: { date: string; rate?: { amount?: number }; status?: string }[];
