@@ -17,8 +17,9 @@ export async function GET(req: NextRequest) {
   const iso = (d: Date) => d.toISOString().slice(0, 10);
 
   const days = await getRateCalendar(slug, iso(today), iso(end));
-  return NextResponse.json(
-    { days },
-    { headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" } }
-  );
+  // Only cache a real result. An empty list means the token was unset or
+  // OwnerRez hiccuped/rate-limited — never cache that for an hour, or one
+  // transient failure blanks a home's calendar until the TTL expires.
+  const cache = days.length > 0 ? "public, s-maxage=3600, stale-while-revalidate=86400" : "no-store";
+  return NextResponse.json({ days }, { headers: { "Cache-Control": cache } });
 }
