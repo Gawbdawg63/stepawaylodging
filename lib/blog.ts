@@ -553,6 +553,26 @@ export const posts: BlogPost[] = [
       "If you'd rather not choose between the suites, just ask — we know both of these little retreats personally and are glad to help you find the right fit for your dates. Browse our homes and book direct at stepawaylodging.com for your next Oregon coast getaway, just the two of you.",
     ],
   },
+  {
+    slug: "antique-vintage-shopping-lincoln-city-retro-expo",
+    title: "Antique & Vintage Shopping in Lincoln City: A Guide to the Retro Expo",
+    date: "2026-11-30",
+    author: "Step Away Lodging",
+    excerpt:
+      "Lincoln City's antique malls and vintage shops turn a gray afternoon into a treasure hunt — and every February, the whole town joins in for the Retro Expo. Here's how to shop it like a local.",
+    seoTitle: "Antique & Vintage Shopping in Lincoln City, Oregon: Retro Expo Guide",
+    seoDescription:
+      "A local's guide to antique and vintage shopping in Lincoln City, Oregon, including the town-wide February Retro Expo — what to expect, where to look, and tips for a great day of thrifting on the coast.",
+    cover: "events/retro-expo.jpg",
+    body: [
+      "Not every treasure on the central Oregon coast turns up in the sand. Tucked along Highway 101 and its side streets, Lincoln City has quietly built a reputation among regulars as one of the better antiquing stops on this stretch of coast — a town where a gray, blustery afternoon is every bit as good an excuse to go hunting as a sunny one is for the beach.",
+      "The appeal is the variety. Lincoln City's antique malls and vintage shops are the kind of places where you can lose an hour without meaning to: cases of vintage glassware and costume jewelry, shelves of retro kitchenware, mid-century furniture, old maritime and fishing gear, stacks of vinyl, and the occasional genuinely odd curiosity that makes the whole trip worth it. Half the fun is that you never quite know what you'll find — it's a different shop every visit.",
+      "The season really peaks every February, when the shops lean into it together for the town-wide Retro Expo. Dealers and sellers put out their best finds, extra booths and sidewalk displays spill out of the regular shops, and collectors make the trip from well beyond Lincoln City to dig through it all. It also happens to land square in the quiet off-season, when rates are lower and the beaches are empty — a package deal for anyone who likes bargains with their bargains.",
+      "If you already know the particular thrill of spotting a hand-blown glass float half-buried in the sand during our year-round Finders Keepers hunt, antiquing here will feel familiar. It's the same instinct — scanning, slowing down, trusting your eye to catch the one interesting shape in a sea of ordinary ones — just indoors, out of the wind, and with a price tag instead of a rule about finders keepers.",
+      "A few tips from guests who've made a day of it: wear shoes you can wander in, bring a tote or an empty box in the car for whatever comes home with you, and keep a little cash on hand since smaller sellers often prefer it. Weekday mornings tend to be the calmest time to browse, especially outside Retro Expo weekend itself, and a bowl of chowder partway through makes a fine excuse to compare notes on what you've found so far.",
+      "Whatever you bring back to the house, there's a full kitchen to show it off on and a private hot tub to end the day in — every Step Away Lodging home has both. Browse our homes and book direct at stepawaylodging.com for your next Lincoln City treasure hunt, indoors or out.",
+    ],
+  },
 ];
 
 const nowDate = () => new Date();
