@@ -144,6 +144,15 @@ export async function getRateCalendar(slug: string, from: string, to: string): P
       // Property lookup is best-effort; fall back to the full window.
     }
 
+    // OwnerRez's calendar endpoint rejects any range over 366 days with a 400,
+    // which would blank the calendar. Homes with a long advance-booking window
+    // (e.g. 425 days) don't get capped above, so clamp the window to under a
+    // year no matter what was asked for.
+    const hardCap = new Date(from + "T00:00:00");
+    hardCap.setDate(hardCap.getDate() + 364);
+    const hardCapIso = hardCap.toISOString().slice(0, 10);
+    if (hardCapIso < effectiveTo) effectiveTo = hardCapIso;
+
     const res = await orFetch(`/v2/calendar/${id}?from=${from}&to=${effectiveTo}`, auth);
     if (!res.ok) return [];
     const data = (await res.json()) as {
