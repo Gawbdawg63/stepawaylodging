@@ -7,7 +7,7 @@ import InquiryForm from "@/components/InquiryForm";
 import Reviews from "@/components/Reviews";
 import Footer from "@/components/Footer";
 import LocationMap from "@/components/LocationMap";
-import { type Property, fromNightly, bedLabel, brand, owners } from "@/lib/content";
+import { type Property, fromNightly, bedLabel, brand, owners, bellaBeachUrls } from "@/lib/content";
 import { getReviews, reviewMatchesHome } from "@/lib/reviews";
 
 function Icon({ name }: { name: string }) {
@@ -39,6 +39,7 @@ export default async function PropertyPage({ property }: { property: Property })
   const { stats } = property;
   const heroPhoto = property.photos[0]?.file ?? property.card;
   const price = fromNightly[property.slug];
+  const bellaUrl = bellaBeachUrls[property.slug];
 
   const { average, count, reviews } = await getReviews();
   const homeReviews = reviews.filter((r) => reviewMatchesHome(r.property, property.name));
@@ -300,6 +301,26 @@ export default async function PropertyPage({ property }: { property: Property })
         reviews={homeReviews.length ? homeReviews : reviews.slice(0, 6)}
         note={homeReviews.length ? "Overall rating across all Step Away Lodging homes." : "Recent reviews from guests across our collection of coastal homes."}
       />
+
+      {/* Cross-link to the same home on the sister site, Bella Beach Vacation Rentals */}
+      {bellaUrl && (
+        <section className="border-t border-[var(--border)] bg-white">
+          <div className="mx-auto max-w-3xl px-5 py-10 text-center">
+            <p className="text-sm text-[var(--muted)]">
+              You can also view {property.name} on{" "}
+              <a
+                href={bellaUrl}
+                target="_blank"
+                rel="noopener"
+                className="font-medium text-[var(--sand-600)] underline-offset-2 hover:underline"
+              >
+                Bella Beach Vacation Rentals
+              </a>
+              .
+            </p>
+          </div>
+        </section>
+      )}
 
       <Footer subtitle={`${property.name} · ${property.location}`} />
     </div>

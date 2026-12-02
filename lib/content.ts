@@ -631,6 +631,26 @@ export const fromNightly: Record<string, number> = {
   "ebb-and-flow": 249,
 };
 
+// Each home's page on Bella Beach Vacation Rentals (the sister site). Shown as a
+// "you can also view this home on Bella Beach" cross-link at the bottom of each
+// home page. Slugs don't all match (e.g. Bella spells it "ocean-peek-ridge", and
+// the carriage house is "barefoot-bungalows-carriage-house"), and the three
+// newest homes live at a bare path rather than under /vacation-rentals/.
+export const bellaBeachUrls: Record<string, string> = {
+  "ocean-peak-ridge": "https://www.bellabeachrentals.com/ocean-peek-ridge/",
+  "searenity-now": "https://www.bellabeachrentals.com/searenity-now/",
+  "heron-house": "https://www.bellabeachrentals.com/vacation-rentals/heron-house/",
+  americana: "https://www.bellabeachrentals.com/vacation-rentals/americana/",
+  "americanas-paris-suite": "https://www.bellabeachrentals.com/vacation-rentals/americanas-paris-suite/",
+  "americana-and-paris-suite": "https://www.bellabeachrentals.com/vacation-rentals/americana-and-paris-suite/",
+  "barefoot-bungalow": "https://www.bellabeachrentals.com/vacation-rentals/barefoot-bungalow/",
+  "barefoot-carriage-house": "https://www.bellabeachrentals.com/vacation-rentals/barefoot-bungalows-carriage-house/",
+  "barefoot-bungalow-and-carriage-house": "https://www.bellabeachrentals.com/vacation-rentals/barefoot-bungalow-and-carriage-house/",
+  "beach-bungalow-by-the-sea": "https://www.bellabeachrentals.com/vacation-rentals/beach-bungalow-by-the-sea/",
+  "ebb-and-flow": "https://www.bellabeachrentals.com/vacation-rentals/ebb-and-flow/",
+  "sea-glass-cottage": "https://www.bellabeachrentals.com/sea-glass-cottage/",
+};
+
 // OwnerRez "combo" listings — book two adjoining units together. Surfaced by the
 // portfolio search widget; kept here for optional per-home cross-links later.
 export const combos: OwnerRezWidgetConfig[] = [
