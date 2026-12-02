@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useSyncExternalStore } from "react";
+import { bedLabel } from "@/lib/content";
 
 export type WalkHome = {
   slug: string;
@@ -12,6 +13,7 @@ export type WalkHome = {
   sleeps: number;
   bedrooms: number;
   bathrooms: number;
+  hotTub?: boolean;
 };
 
 // Timing of the tour, in seconds.
@@ -253,7 +255,7 @@ export default function HomesWalkHero({ homes, children }: { homes: WalkHome[]; 
                 ))}
               </h2>
               <div className="mt-3 flex flex-wrap justify-center gap-2 sm:justify-start">
-                {[`Sleeps ${h.sleeps}`, `${h.bedrooms} bd`, `${num(h.bathrooms)} ba`, "Hot tub"].map((chip, k) => (
+                {[`Sleeps ${h.sleeps}`, bedLabel(h.bedrooms), `${num(h.bathrooms)} ba`, ...(h.hotTub ? ["Hot tub"] : [])].map((chip, k) => (
                   <span key={chip} data-pop={String(0.45 + k * 0.1)} className="inline-block rounded-full bg-white/15 px-3 py-1 text-sm font-medium opacity-0 ring-1 ring-white/30 backdrop-blur">{chip}</span>
                 ))}
               </div>

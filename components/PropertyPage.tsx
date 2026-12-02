@@ -3,10 +3,11 @@ import Header from "@/components/Header";
 import Gallery from "@/components/Gallery";
 import OwnerRezWidget from "@/components/OwnerRezWidget";
 import RateCalendar from "@/components/RateCalendar";
+import InquiryForm from "@/components/InquiryForm";
 import Reviews from "@/components/Reviews";
 import Footer from "@/components/Footer";
 import LocationMap from "@/components/LocationMap";
-import { type Property, fromNightly } from "@/lib/content";
+import { type Property, fromNightly, bedLabel, brand, owners } from "@/lib/content";
 import { getReviews, reviewMatchesHome } from "@/lib/reviews";
 
 function Icon({ name }: { name: string }) {
@@ -60,7 +61,7 @@ export default async function PropertyPage({ property }: { property: Property })
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/80">
             <span>Sleeps {stats.sleeps}</span>
             <span className="h-1 w-1 rounded-full bg-white/40" />
-            <span>{stats.bedrooms} {stats.bedrooms === 1 ? "bedroom" : "bedrooms"}</span>
+            <span>{stats.bedrooms === 0 ? "Studio" : `${stats.bedrooms} ${stats.bedrooms === 1 ? "bedroom" : "bedrooms"}`}</span>
             <span className="h-1 w-1 rounded-full bg-white/40" />
             <span>{num(stats.bathrooms)} bath{stats.bathrooms === 1 ? "" : "s"}</span>
             {price ? (
@@ -114,7 +115,7 @@ export default async function PropertyPage({ property }: { property: Property })
             </div>
             <div className="mt-8 flex gap-8">
               <div><div className="font-display text-3xl text-[var(--sea)]">{stats.sleeps}</div><div className="text-xs uppercase tracking-wide text-[var(--muted)]">Guests</div></div>
-              <div><div className="font-display text-3xl text-[var(--sea)]">{stats.bedrooms}</div><div className="text-xs uppercase tracking-wide text-[var(--muted)]">Bedrooms</div></div>
+              <div><div className="font-display text-3xl text-[var(--sea)]">{stats.bedrooms === 0 ? "Studio" : stats.bedrooms}</div><div className="text-xs uppercase tracking-wide text-[var(--muted)]">{stats.bedrooms === 0 ? "Layout" : "Bedrooms"}</div></div>
               <div><div className="font-display text-3xl text-[var(--sea)]">{num(stats.bathrooms)}</div><div className="text-xs uppercase tracking-wide text-[var(--muted)]">Baths</div></div>
             </div>
           </div>
@@ -143,57 +144,115 @@ export default async function PropertyPage({ property }: { property: Property })
         </section>
       )}
 
-      {/* PRICE + BOOK */}
-      {/* RATES & AVAILABILITY — per-night prices from the live OwnerRez calendar */}
-      <section id="rates" className="scroll-mt-20 bg-white">
-        <div className="mx-auto max-w-4xl px-5 py-20 sm:py-24">
-          <div className="mb-10 text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--sand-600)]">Rates &amp; availability</p>
-            <h2 className="mt-2 font-display text-3xl text-[var(--sea)] sm:text-4xl">Nightly prices at a glance</h2>
+      {/* PRICE + BOOK — OwnerRez homes get the live calendar + booking widget;
+          monthly / inquiry-only homes get a rate table + inquiry form. */}
+      {property.ownerRez ? (
+        <>
+          {/* RATES & AVAILABILITY — per-night prices from the live OwnerRez calendar */}
+          <section id="rates" className="scroll-mt-20 bg-white">
+            <div className="mx-auto max-w-4xl px-5 py-20 sm:py-24">
+              <div className="mb-10 text-center">
+                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--sand-600)]">Rates &amp; availability</p>
+                <h2 className="mt-2 font-display text-3xl text-[var(--sea)] sm:text-4xl">Nightly prices at a glance</h2>
+                {price ? (
+                  <p className="mx-auto mt-4 max-w-xl text-[var(--muted)]">
+                    Starting from <span className="font-semibold text-[var(--sea)]">${price} / night</span> — see the price for each open date below, then book your exact dates.
+                  </p>
+                ) : (
+                  <p className="mx-auto mt-4 max-w-xl text-[var(--muted)]">See the nightly price for each open date, then book your exact dates.</p>
+                )}
+              </div>
+              <RateCalendar slug={property.slug} ownerRez={property.ownerRez} />
+            </div>
+          </section>
+
+          <section id="book" className="mx-auto max-w-3xl px-5 py-20 text-center sm:py-24">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--sand-600)]">Reserve your stay</p>
+            <h2 className="mt-2 font-display text-3xl text-[var(--sea)] sm:text-4xl">Check dates & book {property.name}</h2>
+            <p className="mx-auto mt-5 max-w-xl text-[var(--muted)]">
+              Enter your dates to see the price, then book instantly or send an inquiry — all handled securely through our reservation system.
+            </p>
+
             {price ? (
-              <p className="mx-auto mt-4 max-w-xl text-[var(--muted)]">
-                Starting from <span className="font-semibold text-[var(--sea)]">${price} / night</span> — see the price for each open date below, then book your exact dates.
+              <p className="mt-6 font-display text-2xl text-[var(--sea)]">
+                From <span className="font-semibold">${price}</span> / night
+                <span className="ml-2 align-middle text-sm font-sans text-[var(--muted)]">· rates vary by date &amp; season</span>
               </p>
-            ) : (
-              <p className="mx-auto mt-4 max-w-xl text-[var(--muted)]">See the nightly price for each open date, then book your exact dates.</p>
-            )}
-          </div>
-          <RateCalendar slug={property.slug} ownerRez={property.ownerRez} />
-        </div>
-      </section>
+            ) : null}
 
-      <section id="book" className="mx-auto max-w-3xl px-5 py-20 text-center sm:py-24">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--sand-600)]">Reserve your stay</p>
-        <h2 className="mt-2 font-display text-3xl text-[var(--sea)] sm:text-4xl">Check dates & book {property.name}</h2>
-        <p className="mx-auto mt-5 max-w-xl text-[var(--muted)]">
-          Enter your dates to see the price, then book instantly or send an inquiry — all handled securely through our reservation system.
-        </p>
+            <div className="mx-auto mt-10 flex w-full max-w-md justify-center rounded-2xl border border-[var(--border)] bg-white p-4 shadow-sm sm:p-6">
+              <OwnerRezWidget widget={property.ownerRez} />
+            </div>
 
-        {price ? (
-          <p className="mt-6 font-display text-2xl text-[var(--sea)]">
-            From <span className="font-semibold">${price}</span> / night
-            <span className="ml-2 align-middle text-sm font-sans text-[var(--muted)]">· rates vary by date &amp; season</span>
-          </p>
-        ) : null}
+            {/* Book-direct trust signals */}
+            <div className="mx-auto mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-x-7 gap-y-2 text-sm text-[var(--foreground)]/80">
+              {["No service fees", "Best rate, booking direct", "Secure checkout", "A local family to help"].map((t) => (
+                <span key={t} className="inline-flex items-center gap-1.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--sand)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                  {t}
+                </span>
+              ))}
+            </div>
+            <p className="mx-auto mt-4 text-sm text-[var(--muted)]">
+              Check-in 4:00 PM · Check-out 11:00 AM ·{" "}
+              <Link href="/policies" className="font-medium text-[var(--sand-600)] underline-offset-2 hover:underline">See our full policies</Link>
+            </p>
+          </section>
+        </>
+      ) : (
+        <>
+          {/* MONTHLY RATES — inquiry-only home (e.g. a monthly rental not in OwnerRez) */}
+          {property.monthlyRates && property.monthlyRates.length > 0 && (
+            <section id="rates" className="scroll-mt-20 bg-white">
+              <div className="mx-auto max-w-3xl px-5 py-20 sm:py-24">
+                <div className="mb-10 text-center">
+                  <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--sand-600)]">Monthly rates</p>
+                  <h2 className="mt-2 font-display text-3xl text-[var(--sea)] sm:text-4xl">Rates by season</h2>
+                  <p className="mx-auto mt-4 max-w-xl text-[var(--muted)]">
+                    Available for monthly stays of 30 days or more — with no Oregon lodging tax on stays over 30 days.
+                  </p>
+                </div>
+                <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-sm">
+                  {property.monthlyRates.map((r, i) => (
+                    <div key={r.period} className={`flex items-center justify-between gap-4 px-6 py-5 ${i > 0 ? "border-t border-[var(--border)]" : ""}`}>
+                      <span className="font-medium text-[var(--foreground)]">{r.period}</span>
+                      <span className="text-right">
+                        <span className="font-display text-xl text-[var(--sea)]">{r.price}</span>
+                        {r.note ? <span className="ml-2 text-sm text-[var(--muted)]">{r.note}</span> : null}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                {property.fees && property.fees.length > 0 && (
+                  <ul className="mx-auto mt-6 max-w-xl space-y-1.5 text-sm text-[var(--muted)]">
+                    {property.fees.map((f) => (
+                      <li key={f} className="flex gap-2"><span className="text-[var(--sand-600)]">·</span><span>{f}</span></li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </section>
+          )}
 
-        <div className="mx-auto mt-10 flex w-full max-w-md justify-center rounded-2xl border border-[var(--border)] bg-white p-4 shadow-sm sm:p-6">
-          <OwnerRezWidget widget={property.ownerRez} />
-        </div>
-
-        {/* Book-direct trust signals */}
-        <div className="mx-auto mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-x-7 gap-y-2 text-sm text-[var(--foreground)]/80">
-          {["No service fees", "Best rate, booking direct", "Secure checkout", "A local family to help"].map((t) => (
-            <span key={t} className="inline-flex items-center gap-1.5">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--sand)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-              {t}
-            </span>
-          ))}
-        </div>
-        <p className="mx-auto mt-4 text-sm text-[var(--muted)]">
-          Check-in 4:00 PM · Check-out 11:00 AM ·{" "}
-          <Link href="/policies" className="font-medium text-[var(--sand-600)] underline-offset-2 hover:underline">See our full policies</Link>
-        </p>
-      </section>
+          {/* INQUIRE — monthly / inquiry-only booking */}
+          <section id="book" className="mx-auto max-w-3xl px-5 py-20 text-center sm:py-24">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--sand-600)]">Reserve your stay</p>
+            <h2 className="mt-2 font-display text-3xl text-[var(--sea)] sm:text-4xl">Request {property.name}</h2>
+            <p className="mx-auto mt-5 max-w-xl text-[var(--muted)]">
+              {property.name} books by inquiry for monthly stays. Send us your dates and we&apos;ll get right back to you — or call {brand.phone}.
+            </p>
+            <div className="mx-auto mt-10 max-w-xl text-left">
+              <InquiryForm propertyName={property.name} maxGuests={Math.max(stats.sleeps, 1)} formEndpoint={owners.formEndpoint} email={brand.email} />
+            </div>
+            <p className="mx-auto mt-6 text-sm text-[var(--muted)]">
+              Prefer to talk? Call{" "}
+              <a href={`tel:${brand.phone.replace(/[^0-9]/g, "")}`} className="font-medium text-[var(--sand-600)] hover:underline">{brand.phone}</a>
+              {" "}·{" "}
+              <Link href="/policies" className="font-medium text-[var(--sand-600)] underline-offset-2 hover:underline">See our full policies</Link>
+            </p>
+          </section>
+        </>
+      )}
 
       {/* LOCATION */}
       <section id="location" className="bg-white">

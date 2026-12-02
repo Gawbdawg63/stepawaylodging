@@ -12,7 +12,7 @@ import EmailSignup from "@/components/EmailSignup";
 import MobileCTA from "@/components/MobileCTA";
 import LastMinute from "@/components/LastMinute";
 import HomesWalkHero, { type WalkHome } from "@/components/HomesWalkHero";
-import { brand, properties } from "@/lib/content";
+import { brand, properties, bedLabel } from "@/lib/content";
 import { siteJsonLd, faqJsonLd } from "@/lib/seo";
 import { getReviews } from "@/lib/reviews";
 
@@ -68,6 +68,7 @@ export default async function Home() {
     sleeps: p.stats.sleeps,
     bedrooms: p.stats.bedrooms,
     bathrooms: p.stats.bathrooms,
+    hotTub: p.amenities?.some((a) => /hot tub/i.test(a)) ?? false,
   }));
   const { average, count, reviews } = await getReviews();
 
@@ -121,7 +122,7 @@ export default async function Home() {
               </div>
               <div className="p-5">
                 <h3 className="font-display text-xl text-[var(--sea)]">{p.name}</h3>
-                <div className="mt-1 text-sm text-[var(--muted)]">Sleeps {p.stats.sleeps} · {p.stats.bedrooms} bd · {num(p.stats.bathrooms)} ba</div>
+                <div className="mt-1 text-sm text-[var(--muted)]">Sleeps {p.stats.sleeps} · {bedLabel(p.stats.bedrooms)} · {num(p.stats.bathrooms)} ba</div>
                 <p className="mt-3 text-sm leading-relaxed text-[var(--foreground)]/80">{p.blurb}</p>
               </div>
             </Link>

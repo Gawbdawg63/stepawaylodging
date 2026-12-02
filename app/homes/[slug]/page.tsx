@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PropertyPage from "@/components/PropertyPage";
 import JsonLd from "@/components/JsonLd";
-import { properties, getProperty, brand } from "@/lib/content";
+import { properties, getProperty, brand, bedLabel } from "@/lib/content";
 import { propertyJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { getReviews, reviewMatchesHome } from "@/lib/reviews";
 
@@ -20,7 +20,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const property = getProperty(slug);
   if (!property) return { title: brand.name };
-  const specs = `Sleeps ${property.stats.sleeps} · ${property.stats.bedrooms} bd · ${num(property.stats.bathrooms)} ba`;
+  const specs = `Sleeps ${property.stats.sleeps} · ${bedLabel(property.stats.bedrooms)} · ${num(property.stats.bathrooms)} ba`;
   const description = `${property.headline} ${specs}. In ${property.location}. Book direct with ${brand.name}.`;
   return {
     title: `${property.name} — ${property.location} | ${brand.name}`,

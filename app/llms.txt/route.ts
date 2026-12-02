@@ -12,7 +12,7 @@ export function GET() {
   const homeLines = properties
     .map(
       (p) =>
-        `- [${p.name}](${base}/homes/${p.slug}): ${p.location}. Sleeps ${p.stats.sleeps}, ${p.stats.bedrooms} bed / ${num(
+        `- [${p.name}](${base}/homes/${p.slug}): ${p.location}. Sleeps ${p.stats.sleeps}, ${p.stats.bedrooms === 0 ? "studio" : `${p.stats.bedrooms} bed`} / ${num(
           p.stats.bathrooms
         )} bath. ${p.blurb}`
     )

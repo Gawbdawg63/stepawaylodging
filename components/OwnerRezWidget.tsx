@@ -34,6 +34,7 @@ export default function OwnerRezWidget({
   widget?: OwnerRezWidgetConfig;
 }) {
   useEffect(() => {
+    if (!widget) return;
     // If widget.js is already loaded (e.g. client-side navigation between pages),
     // it won't auto-scan again — so we ask it to mount this page's widget.
     if (window.OwnerRez) {
@@ -50,7 +51,9 @@ export default function OwnerRezWidget({
       s.setAttribute("data-orez-loader", "");
       document.body.appendChild(s);
     }
-  }, [widget.widgetId]);
+  }, [widget?.widgetId]);
+
+  if (!widget) return null;
 
   return (
     <div className="orez-embed">

@@ -135,10 +135,20 @@ export type Property = {
   highlights?: { icon: string; title: string; text: string }[];
   amenities?: string[];
   area?: { intro: string; things: { title: string; text: string }[] };
-  ownerRez: OwnerRezWidgetConfig;
+  // OwnerRez booking widget. Omitted for inquiry-only homes (e.g. monthly-only
+  // rentals that aren't in OwnerRez) — those show a rate table + inquiry form.
+  ownerRez?: OwnerRezWidgetConfig;
+  // Monthly-only / inquiry-only homes: show these instead of the nightly
+  // calendar + booking widget.
+  monthlyOnly?: boolean;
+  monthlyRates?: { period: string; price: string; note?: string }[];
+  fees?: string[];
   photos: Photo[]; // gallery for the detail page
   securityDeposit?: number; // overrides the brand default when this home differs
 };
+
+// Bedrooms label that reads "Studio" for a zero-bedroom home.
+export const bedLabel = (n: number) => (n === 0 ? "Studio" : `${n} bd`);
 
 // Build a gallery from numbered files in /public/homes/<slug>/ (01.jpg … NN.jpg).
 function gallery(slug: string, count: number, alt: string): Photo[] {
@@ -401,6 +411,36 @@ export const properties: Property[] = [
     photos: gallery("americanas-paris-suite", 19, "Americana's Paris Suite"),
   },
   {
+    slug: "americana-and-paris-suite",
+    name: "Americana & Paris Suite",
+    location: "Lincoln Beach, OR",
+    headline: "Book the whole estate — the four-story Americana home plus its private Paris Suite, sleeping up to 12.",
+    blurb: "The full Americana estate — main house + Paris Suite, sleeps 12, with a private hot tub.",
+    card: "homes/americana.jpg",
+    mapQuery: "44.8613412,-124.0415961",
+    description: [
+      "Reserve the entire Americana estate — the four-story Americana beach home together with its private Paris Suite below — for your whole group. With room for up to twelve across five bedrooms and three and a half baths, it's made for big families and gatherings who want to be together with space to spread out.",
+      "The main home brings a classic four-story layout with southern exposure, an expansive front deck with a swing, a full kitchen, a fireplace, and bedrooms across the upper floors, plus a loft with games and an ocean-view deck. The attached Paris Suite adds a romantic retreat for two with a king bed, fireplace, and kitchenette. A private hot tub room, outdoor shower, and four beach cruisers round it out — moments from seven miles of Oregon beach.",
+    ],
+    stats: { sleeps: 12, bedrooms: 5, bathrooms: 3.5 },
+    highlights: [
+      { icon: "wave", title: "The whole estate", text: "Book the Americana home and its Paris Suite together — sleeps up to 12." },
+      { icon: "fire", title: "Hot tub & fireplaces", text: "A private hot tub room plus fireplaces in both the main home and the suite." },
+      { icon: "path", title: "Steps to the beach", text: "Four beach cruisers and seven miles of Oregon coastline at your door." },
+      { icon: "paw", title: "Room for everyone", text: "Five bedrooms, a loft, and flexible living-space sleeping for big groups." },
+    ],
+    amenities: ["Sleeps up to 12", "5 bedrooms · 3.5 baths", "Private hot tub", "Two fireplaces", "Full kitchen + suite kitchenette", "Four beach cruisers", "Smart TVs & streaming", "Outdoor grill", "Washer & dryer", "Multiple ocean-view decks", "Outdoor shower", "Foosball & board games", "Fast Wi-Fi", "Garage & free parking"],
+    ownerRez: {
+      propertyId: "a671bd1ffe5340938b4098d418160074",
+      widgetId: "18df19e07dea4d69a9025c3bb504e515",
+      widgetType: "Americana & Paris Suite Popup - Booking/Inquiry",
+    },
+    photos: [
+      ...gallery("americana", 24, "Americana coastal cottage"),
+      ...gallery("americanas-paris-suite", 19, "Americana's Paris Suite"),
+    ],
+  },
+  {
     slug: "barefoot-bungalow",
     name: "Barefoot Bungalow",
     location: "Oregon Coast",
@@ -508,6 +548,63 @@ export const properties: Property[] = [
     },
     photos: gallery("ebb-and-flow", 24, "Ebb and Flow oceanfront cottage"),
   },
+  {
+    slug: "sea-glass-cottage",
+    name: "Sea Glass Cottage",
+    location: "Siletz Bay · Lincoln City, OR",
+    headline: "A waterfront studio on Siletz Bay, made for monthly stays — 30 days or more.",
+    blurb: "Waterfront Siletz Bay studio for monthly stays — queen bed, fireplace, private garden & fire pit.",
+    card: "homes/sea-glass-cottage.jpg",
+    mapQuery: "44.9190,-124.0190",
+    description: [
+      "Sea Glass Cottage offers a simple, peaceful coastal lifestyle in a private bayfront setting. This 500-square-foot studio pairs a warm, inviting layout with a gas-log fireplace, a dining space for two, a full kitchen, and a comfortable queen bed with a memory-foam mattress.",
+      "Large windows fill the space with natural light and frame the beauty of Siletz Bay — a relaxing spot to unwind, read, or work remotely. Step outside to the garden setting, gather around the waterfront fire pit, or take a short stroll to the shoreline to walk the beach, watch wildlife, and hunt for glass floats. Whether you're planning a quiet escape, an extended coastal stay, or a work-from-home retreat, Sea Glass Cottage is made to settle in and slow down — available for monthly stays of 30 days or more.",
+    ],
+    stats: { sleeps: 2, bedrooms: 0, bathrooms: 1 },
+    monthlyOnly: true,
+    monthlyRates: [
+      { period: "Winter", price: "$2,500 / month", note: "about $83 / night" },
+      { period: "Spring & Fall", price: "$3,500 / month", note: "about $117 / night" },
+      { period: "Summer", price: "$4,500 / month", note: "about $150 / night" },
+    ],
+    fees: [
+      "Cleaning fee: $225",
+      "Pet fee: $300 / month (dogs only)",
+      "Processing fee: 3.6%",
+      "Parking: 2 vehicles (strictly enforced)",
+      "Monthly rentals only — 30-day minimum. No lodging tax on stays over 30 days.",
+    ],
+    highlights: [
+      { icon: "wave", title: "Waterfront on Siletz Bay", text: "A private bayfront setting with direct access to the shoreline." },
+      { icon: "fire", title: "Fireplace & fire pit", text: "A cozy gas-log fireplace inside and a waterfront fire pit in the garden." },
+      { icon: "path", title: "Built for monthly stays", text: "A 500 sq ft studio for extended stays of 30 days or more." },
+      { icon: "paw", title: "Dogs welcome", text: "Bring your dog along for the long stay (pet fee applies)." },
+    ],
+    amenities: [
+      "Waterfront on Siletz Bay",
+      "Queen bed with memory-foam mattress",
+      "Gas-log fireplace",
+      "Full kitchen with stainless appliances",
+      "Dining area for two",
+      "Private yard & garden",
+      "Waterfront fire pit",
+      "Steps to the sandy shoreline",
+      "Two parking spaces",
+      "Fast Wi-Fi",
+      "Dogs welcome",
+      "Ideal for remote work",
+    ],
+    area: {
+      intro:
+        "Sea Glass Cottage sits on Siletz Bay in Lincoln City, Oregon — a quiet waterfront setting with the sandy shoreline just steps away and everything the central Oregon coast is known for close at hand.",
+      things: [
+        { title: "Siletz Bay", text: "Watch herons and harbor seals, kayak the bay, and comb the shore for agates and glass floats." },
+        { title: "Lincoln City", text: "Restaurants, the outlet mall, Devil's Lake, and the famous glass-float finds are minutes away." },
+        { title: "Dining nearby", text: "Pelican Brewing Company and more are a short drive up the coast." },
+      ],
+    },
+    photos: gallery("sea-glass-cottage", 22, "Sea Glass Cottage, a waterfront studio on Siletz Bay"),
+  },
 ];
 
 export const primary = properties[0];
@@ -526,6 +623,7 @@ export const fromNightly: Record<string, number> = {
   "heron-house": 199,
   americana: 249,
   "americanas-paris-suite": 99,
+  "americana-and-paris-suite": 279,
   "barefoot-bungalow": 199,
   "barefoot-carriage-house": 89,
   "barefoot-bungalow-and-carriage-house": 299,

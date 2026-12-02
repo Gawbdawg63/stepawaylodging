@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { type Property, fromNightly } from "@/lib/content";
+import { type Property, fromNightly, bedLabel } from "@/lib/content";
 
 const num = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 
@@ -29,7 +29,7 @@ export default function PropertyCard({ p }: { p: Property }) {
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[var(--muted)]">
           <span>Sleeps {p.stats.sleeps}</span>
           <span className="h-1 w-1 rounded-full bg-[var(--border)]" />
-          <span>{p.stats.bedrooms} bd</span>
+          <span>{bedLabel(p.stats.bedrooms)}</span>
           <span className="h-1 w-1 rounded-full bg-[var(--border)]" />
           <span>{num(p.stats.bathrooms)} ba</span>
         </div>
@@ -40,6 +40,8 @@ export default function PropertyCard({ p }: { p: Property }) {
               From ${price}
               <span className="font-normal text-[var(--muted)]"> / night</span>
             </span>
+          ) : p.monthlyOnly ? (
+            <span className="text-sm font-semibold text-[var(--sea)]">Monthly stays</span>
           ) : (
             <span />
           )}

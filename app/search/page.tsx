@@ -4,7 +4,7 @@ import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SearchBar from "@/components/SearchBar";
-import { brand, getProperty } from "@/lib/content";
+import { brand, getProperty, bedLabel } from "@/lib/content";
 import { searchAvailability, nightsBetween } from "@/lib/ownerrez";
 
 export const metadata: Metadata = {
@@ -100,7 +100,7 @@ export default async function SearchPage({
                     </Link>
                     <div className="flex flex-1 flex-col p-5">
                       <h3 className="font-display text-xl text-[var(--sea)]">{p.name}</h3>
-                      <div className="mt-1 text-sm text-[var(--muted)]">Sleeps {p.stats.sleeps} · {p.stats.bedrooms} bd · {num(p.stats.bathrooms)} ba</div>
+                      <div className="mt-1 text-sm text-[var(--muted)]">Sleeps {p.stats.sleeps} · {bedLabel(p.stats.bedrooms)} · {num(p.stats.bathrooms)} ba</div>
                       {r.total != null && (
                         <div className="mt-3">
                           <span className="font-display text-2xl text-[var(--sea)]">{money(r.total)}</span>

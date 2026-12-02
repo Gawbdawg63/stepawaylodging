@@ -15,6 +15,7 @@ const PROPERTY_IDS: Record<string, number> = {
   "heron-house": 503226,
   americana: 426111,
   "americanas-paris-suite": 469208,
+  "americana-and-paris-suite": 426112,
   "barefoot-bungalow": 426113,
   "barefoot-carriage-house": 469209,
   "barefoot-bungalow-and-carriage-house": 426114,
