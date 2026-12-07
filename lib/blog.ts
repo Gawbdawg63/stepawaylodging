@@ -573,6 +573,23 @@ export const posts: BlogPost[] = [
       "Whatever you bring back to the house, there's a full kitchen to show it off on and a private hot tub to end the day in — every Step Away Lodging home has both. Browse our homes and book direct at stepawaylodging.com for your next Lincoln City treasure hunt, indoors or out.",
     ],
   },
+  {
+    slug: "when-to-visit-oregon-coast-month-by-month-guide",
+    title: "When to Visit the Oregon Coast: A Month-by-Month Guide to Lincoln City",
+    date: "2026-12-07",
+    author: "Step Away Lodging",
+    excerpt:
+      "Every season on the central Oregon coast has its own character. Here's a month-by-month look at what to expect in Lincoln City, so you can time your trip to whatever you're chasing.",
+    cover: "homes/heron-house.jpg",
+    body: [
+      "One of the questions we hear most from first-time visitors is a simple one: when's the best time to come? The honest answer is that the central Oregon coast doesn't really have a bad season, just different ones, each with its own mood and its own short list of things worth planning around. Here's how we'd break down the year in Lincoln City, so you can pick the stretch that matches what you're after.",
+      "Summer (June–August) is the classic postcard version of the coast: long daylight, the driest stretch of the year, and a steady breeze that makes Lincoln City the self-proclaimed kite capital of Oregon. The Summer Kite Festival typically lands in late June, filling the sky over the D River beach with giant show kites, and a pod of 'resident' gray whales skips the long trip to Alaska and feeds just offshore from about mid-June into fall, so you can spot a spout on a warm, calm day instead of only in the winter surf. It's also the busiest and priciest season, so if the classic beach-day experience is what you're after, plan to book well ahead.",
+      "Fall (September–November) is our favorite kind of secret. The summer crowds thin out, rates ease, and the weather turns moody and golden by turns, perfect for long beach walks, a bowl of chowder, and the Fall Kite Festival that usually arrives in early October. Once the autumn rains settle in, the forests just inland wake up with chanterelles and other wild mushrooms, and the season's first big minus tides open up excellent tide pooling and the start of razor clamming season on the sand.",
+      "Winter (December–February) is when the coast shows its wild side. Big Pacific storms roll in with towering surf and the year's highest 'king tides,' and storm watching from a warm window becomes a genuine local pastime. Late December brings the southbound gray whale migration, with Oregon's Whale Watch Week stationing volunteers at lookout points to help you spot them, and the deep minus tides of winter make for some of the best razor clamming and beachcombing of the year. February adds its own quirky draw, the town-wide Retro Expo, when Lincoln City's antique and vintage shops put out their best finds. Rates are at their lowest, the beaches are nearly empty, and a hot tub and a fireplace do a lot of the work.",
+      "Spring (March–May) is the coast waking back up. Gray whales migrate north again, this time hugging the shore with new calves in tow, and the second Whale Watch Week of the year gives you another good shot at spotting them. The weather is still a toss-up, so bring layers either way, but the crowds haven't arrived yet, the light turns soft and green, and it's a lovely, uncrowded window before the summer kite festival and the first busy weekends of the season.",
+      "There's really no wrong time to come, just a different coast waiting for you depending on when you show up. Whichever season calls to you, every Step Away Lodging home comes with a private hot tub to end the day in. Browse our homes and book direct at stepawaylodging.com to start planning your Lincoln City getaway.",
+    ],
+  },
 ];
 
 const nowDate = () => new Date();
