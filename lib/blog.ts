@@ -25,7 +25,7 @@ export const posts: BlogPost[] = [
     excerpt:
       "Winter is prime time for gray whales off the central Oregon coast. Here's when and where to spot them near Lincoln City and Depoe Bay.",
     cover: "photos/photo-06.jpg",
-    seoTitle: "Whale Watching Near Lincoln City, Oregon | Step Away Lodging",
+    seoTitle: "Whale Watching Near Lincoln City, Oregon",
     seoDescription:
       "When and where to see gray whales on the central Oregon coast near Lincoln City and Depoe Bay — the winter migration, Whale Watch Week, and the best viewpoints.",
     body: [
