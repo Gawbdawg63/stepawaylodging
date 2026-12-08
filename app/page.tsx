@@ -17,12 +17,12 @@ import { siteJsonLd, faqJsonLd } from "@/lib/seo";
 import { getReviews } from "@/lib/reviews";
 
 export const metadata: Metadata = {
-  title: "Oregon Coast Vacation Rentals in Lincoln City | Step Away Lodging",
+  title: "Lincoln City Vacation Rentals with Hot Tubs | Step Away Lodging",
   description:
-    "Hand-picked Oregon Coast vacation rentals in and around Lincoln City — each with a private hot tub. Book direct with a local, family-owned team for better rates and no platform fees.",
+    "Hand-picked Lincoln City vacation rentals on the Oregon Coast — each with a private hot tub. Book direct with a local, family-owned team for better rates and no platform fees.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Oregon Coast Vacation Rentals in Lincoln City | Step Away Lodging",
+    title: "Lincoln City Vacation Rentals with Hot Tubs | Step Away Lodging",
     description:
       "Hand-picked coastal homes and suites near Lincoln City, each with a hot tub. Browse our homes and book direct.",
     url: `https://${brand.domain}`,
@@ -35,6 +35,7 @@ const num = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 const explore = [
   { href: "/homes", title: "Our Homes", text: "Browse all 7 coastal homes and suites, each with a hot tub." },
   { href: "/lincoln-city-vacation-rentals", title: "Lincoln City Rentals", text: "Homes in Olivia Beach and on Siletz Bay, each with a hot tub." },
+  { href: "/oregon-coast-rentals-with-hot-tub", title: "Hot Tub Rentals", text: "Every home has a private hot tub — browse the whole collection." },
   { href: "/lincoln-beach-vacation-rentals", title: "Lincoln Beach Rentals", text: "Cozy cottages and family homes toward Depoe Bay." },
   { href: "/events", title: "Lincoln City Events", text: "Kite festivals, glass-float hunts, and more all year long." },
   { href: "/central-oregon", title: "Central Oregon", text: "We're expanding inland — and looking for homes to manage." },
@@ -80,10 +81,10 @@ export default async function Home() {
 
       {/* HERO — a short tour of every home that plays after the first scroll */}
       <HomesWalkHero homes={walkHomes}>
-        <p className="mb-4 text-sm font-medium uppercase tracking-[0.28em] text-white/70">Vacation Homes · Oregon Coast</p>
+        <p className="mb-4 text-sm font-medium uppercase tracking-[0.28em] text-white/70">Lincoln City · Oregon Coast</p>
         <h1 className="font-display text-5xl leading-[1.05] sm:text-6xl md:text-7xl">Step Away Lodging</h1>
         <p className="mx-auto mt-6 max-w-xl text-lg text-white/85">
-          Hand-picked coastal homes and suites — each with a hot tub, all along Oregon&apos;s central coast. Book direct.
+          Hand-picked Lincoln City vacation rentals — coastal homes and suites, each with a private hot tub, on Oregon&apos;s central coast. Book direct.
         </p>
         {average && count && (
           <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-white ring-1 ring-white/20 backdrop-blur">

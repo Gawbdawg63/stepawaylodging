@@ -55,16 +55,16 @@ export const collections: Collection[] = [
   {
     slug: "oregon-coast-rentals-with-hot-tub",
     name: "Hot Tub",
-    title: "Oregon Coast Vacation Rentals with Hot Tubs | Step Away Lodging",
+    title: "Lincoln City Vacation Rentals with a Hot Tub | Step Away Lodging",
     description:
-      "Every Step Away Lodging vacation rental on the Oregon Coast comes with a private hot tub. Browse our Lincoln City–area homes and suites and book direct — better rates, no platform fees.",
-    eyebrow: "Vacation rentals · Private hot tubs",
-    heading: "Oregon Coast Rentals with a Hot Tub",
+      "Every Step Away Lodging vacation rental in and around Lincoln City, Oregon comes with a private hot tub. Browse our homes and suites and book direct — better rates, no platform fees.",
+    eyebrow: "Lincoln City vacation rentals · Private hot tubs",
+    heading: "Lincoln City Vacation Rentals with a Hot Tub",
     subtitle:
-      "Every single home in our collection comes with a private hot tub — the perfect end to a day on the sand.",
+      "Every home in our Lincoln City–area collection comes with a private hot tub — the perfect end to a day on the sand.",
     intro: [
       "The Oregon coast is beautiful in every season, and often a little brisk — which is exactly why a private hot tub turns a good beach trip into a great one. After a windy walk on the sand or an afternoon chasing glass floats, there's nothing better than warming up under the coastal sky with the sound of the surf nearby.",
-      "You don't have to hunt for the right amenity here: every Step Away Lodging home has its own private hot tub, from romantic suites for two to family houses that sleep ten. Many pair the soak with ocean-view decks, fireplaces, and fire pits for the full cozy-coast experience — and all of them book direct, with a local family to help.",
+      "You don't have to hunt for the right amenity here: every Step Away Lodging home in and around Lincoln City has its own private hot tub, from romantic suites for two to family houses that sleep ten. Many pair the soak with ocean-view decks, fireplaces, and fire pits for the full cozy-coast experience — and all of them book direct, with a local family to help.",
     ],
     homeSlugs: ["ocean-peak-ridge", "americana", "ebb-and-flow", "barefoot-bungalow", "beach-bungalow-by-the-sea", "americanas-paris-suite", "barefoot-carriage-house"],
     homesHeading: "All of our homes have a hot tub",
@@ -76,9 +76,9 @@ export const collections: Collection[] = [
       { title: "Every home, every stay", text: "No filtering required — a private hot tub is standard in all seven of our homes." },
     ],
     faqs: [
-      { q: "Do all of your Oregon Coast rentals have hot tubs?", a: "Yes. Every home in the Step Away Lodging collection includes a private hot tub." },
+      { q: "Do all of your Lincoln City rentals have hot tubs?", a: "Yes. Every home in the Step Away Lodging collection — in and around Lincoln City, Oregon — includes a private hot tub." },
       { q: "Are the hot tubs private?", a: "Yes — each hot tub is private to your home, typically on a back or ocean-view deck, not shared with other guests." },
-      { q: "Can I book a hot-tub rental directly?", a: "Absolutely. Book any home directly at stepawaylodging.com for better rates, no extra platform fees, and local help." },
+      { q: "Can I book a Lincoln City hot-tub rental directly?", a: "Absolutely. Book any home directly at stepawaylodging.com for better rates, no extra platform fees, and local help." },
     ],
   },
   {

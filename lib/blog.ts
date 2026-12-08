@@ -18,6 +18,25 @@ export type BlogPost = {
 
 export const posts: BlogPost[] = [
   {
+    slug: "whale-watching-oregon-coast-lincoln-city",
+    title: "Whale Watching on the Oregon Coast: A Lincoln City Guide",
+    date: "2026-12-07",
+    author: "Step Away Lodging",
+    excerpt:
+      "Winter is prime time for gray whales off the central Oregon coast. Here's when and where to spot them near Lincoln City and Depoe Bay.",
+    cover: "photos/photo-06.jpg",
+    seoTitle: "Whale Watching Near Lincoln City, Oregon | Step Away Lodging",
+    seoDescription:
+      "When and where to see gray whales on the central Oregon coast near Lincoln City and Depoe Bay — the winter migration, Whale Watch Week, and the best viewpoints.",
+    body: [
+      "One of the best things about a winter trip to the Oregon coast is happening just offshore: around 20,000 gray whales stream past on their way south to the warm lagoons of Baja. The migration builds through December and peaks in the stretch between late December and early January, which makes a Lincoln City getaway and a little whale watching a perfect pair.",
+      "You don't have to go far to join in. Just south of Lincoln City, Depoe Bay is known as the whale-watching capital of the Oregon coast, with the state's Whale Watching Center right on the seawall and knowledgeable volunteers on hand. Nearby viewpoints like Boiler Bay and Cape Foulweather sit up high with wide ocean views — ideal for scanning the horizon for a telltale spout. Closer to town, the headlands and open beaches of Lincoln City give you plenty of room to watch, too.",
+      "A few tips: pick a calm, clear morning when the water is flat and spouts are easy to see, bring binoculars, and give it time — once you spot your first blow, you'll start seeing them everywhere. During the week between Christmas and New Year's, Oregon State Parks runs its Winter Whale Watch Week, stationing trained volunteers at viewpoints up and down the coast to help you find and understand what you're seeing.",
+      "Then warm up back at the house. Several Step Away Lodging homes have ocean- or bay-view decks and a private hot tub, so you can keep an eye on the water with a hot soak after a brisk morning on the shore — whale watching and storm watching, Oregon-coast style. Browse our homes and plan your winter escape.",
+    ],
+    relatedHomes: ["ocean-peak-ridge", "ebb-and-flow", "heron-house"],
+  },
+  {
     slug: "book-direct-with-step-away-lodging",
     title: "Why Book Direct with Step Away Lodging",
     date: "2026-08-05",
