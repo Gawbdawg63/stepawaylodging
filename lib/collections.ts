@@ -55,7 +55,7 @@ export const collections: Collection[] = [
   {
     slug: "oregon-coast-rentals-with-hot-tub",
     name: "Hot Tub",
-    title: "Lincoln City Vacation Rentals with a Hot Tub | Step Away Lodging",
+    title: "Oregon Coast Vacation Rentals with a Private Hot Tub | Step Away Lodging",
     description:
       "Every Step Away Lodging vacation rental in and around Lincoln City, Oregon comes with a private hot tub. Browse our homes and suites and book direct — better rates, no platform fees.",
     eyebrow: "Lincoln City vacation rentals · Private hot tubs",

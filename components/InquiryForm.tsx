@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -29,6 +30,7 @@ export default function InquiryForm({
         `Home: ${propertyName}\nName: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone}\n` +
           `Check-in: ${data.arrival}\nCheck-out: ${data.departure}\nGuests: ${data.guests}\n\n${data.message}`
       );
+      trackEvent("generate_lead", { home: propertyName, method: "email" });
       window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
       return;
     }
@@ -41,6 +43,7 @@ export default function InquiryForm({
         body: JSON.stringify({ ...data, _subject: `Website inquiry — ${propertyName}`, home: propertyName }),
       });
       if (!res.ok) throw new Error("failed");
+      trackEvent("generate_lead", { home: propertyName, method: "form" });
       setStatus("success");
       form.reset();
     } catch {

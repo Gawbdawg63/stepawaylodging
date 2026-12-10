@@ -49,6 +49,7 @@ export const areas: Area[] = [
       { q: "Where are your Lincoln City vacation rentals located?", a: "We have five homes across Lincoln City, Oregon: Ocean Peak Ridge and Searenity Now in the Olivia Beach community, Ebb and Flow and Sea Glass Cottage on Siletz Bay, and Heron House in Cutler City. All are minutes from the beach, the outlets, and Chinook Winds." },
       { q: "Do the Lincoln City rentals have hot tubs?", a: "Yes. Every Step Away Lodging home, including our Lincoln City rentals, comes with a private hot tub." },
       { q: "Can I book a Lincoln City rental directly instead of through Airbnb or Vrbo?", a: "Yes — book directly at stepawaylodging.com for better rates, no extra platform service fees, and a local family to help you plan your stay." },
+      { q: "Do you have cabin rentals in Lincoln City?", a: "Our Lincoln City homes range from cozy cottages and suites to larger beach houses — so if you're looking for a 'cabin' feel on the Oregon coast, you'll find a comfortable coastal retreat here, each with a private hot tub. Browse the homes above to find the right fit for your group." },
     ],
   },
   {
