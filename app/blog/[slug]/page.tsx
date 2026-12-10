@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -13,6 +14,27 @@ import PropertyCard from "@/components/PropertyCard";
 
 // Re-check hourly so a scheduled post becomes reachable promptly on its date.
 export const revalidate = 3600;
+
+// Render a body paragraph, turning Markdown-style internal links [label](/path)
+// into real <Link>s. Plain paragraphs are unaffected.
+function renderPara(text: string) {
+  const re = /\[([^\]]+)\]\((\/[^)]+)\)/g;
+  const out: ReactNode[] = [];
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let k = 0;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    out.push(
+      <Link key={k++} href={m[2]} className="text-[var(--sand-600)] underline underline-offset-2 transition hover:text-[var(--sea)]">
+        {m[1]}
+      </Link>,
+    );
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
 
 export function generateStaticParams() {
   return publishedPosts.map((p) => ({ slug: p.slug }));
@@ -74,7 +96,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           </div>
         )}
         <div className="mt-8 space-y-5 text-lg leading-relaxed text-[var(--foreground)]/90">
-          {p.body.map((para, i) => <p key={i}>{para}</p>)}
+          {p.body.map((para, i) => <p key={i}>{renderPara(para)}</p>)}
         </div>
 
         {related.length > 0 && (

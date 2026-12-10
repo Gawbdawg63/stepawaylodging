@@ -25,28 +25,28 @@ export const areas: Area[] = [
   {
     slug: "lincoln-city-vacation-rentals",
     name: "Lincoln City",
-    title: "Lincoln City Vacation Rentals with Hot Tubs | Step Away Lodging",
+    title: "Lincoln City Vacation Rentals, Oregon — Olivia Beach to Siletz Bay | Step Away Lodging",
     description:
-      "Book direct on a Lincoln City, Oregon vacation rental. Hand-picked homes in Olivia Beach and on Siletz Bay — each with a private hot tub, ocean or bay views, and no extra platform fees.",
+      "Book direct on a Lincoln City, Oregon vacation rental. Five hand-picked homes from Olivia Beach and Cutler City to Siletz Bay — each with a private hot tub, ocean or bay views, and no extra platform fees.",
     eyebrow: "Vacation rentals · Lincoln City, Oregon",
     heading: "Lincoln City Vacation Rentals",
     subtitle:
-      "Hand-picked homes in Lincoln City, Oregon — from Olivia Beach to Siletz Bay — each with a private hot tub. Book direct with a local family.",
+      "Five hand-picked homes across Lincoln City, Oregon — from Olivia Beach and Cutler City to Siletz Bay — each with a private hot tub. Book direct with a local family.",
     intro: [
       "Lincoln City stretches seven miles along the central Oregon coast, from the Roads End headland in the north to Siletz Bay in the south — a whole string of sandy beaches, glass-float finds, and classic coastal towns rolled into one. Our Lincoln City vacation rentals put you right in the middle of it, each with a private hot tub and the hands-on local care you only get when you book direct.",
-      "In the quiet Olivia Beach community on the south side of town, Ocean Peak Ridge offers three floors of ocean views and room for ten. On the water at Siletz Bay, Ebb and Flow is an oceanfront cottage with kayaks, crab traps, and bay views from the deck. Whether you're after a family beach house or a romantic coastal getaway, you'll be minutes from the outlet shops, Devil's Lake, Chinook Winds, and the famous Finders Keepers glass floats.",
+      "In the quiet Olivia Beach community on the south side of town, Ocean Peak Ridge offers three floors of ocean views and room for ten, while Searenity Now is a Cape Cod–style home with a community pool and a hot tub a short walk from the sand. On the water at Siletz Bay, Ebb and Flow is an oceanfront cottage with kayaks and bay views from the deck, and Sea Glass Cottage is a cozy shingled retreat for two. Just across the bay in Cutler City, Heron House adds water views, kayaks, and room for eight. Whether you're after a family beach house or a romantic coastal getaway, you'll be minutes from the outlet shops, Devil's Lake, Chinook Winds, and the famous Finders Keepers glass floats.",
       "Booking direct with Step Away Lodging means better rates with no added service fees, a signed rental agreement so everything's clear up front, and a local family to call if you need anything during your stay.",
     ],
-    homeSlugs: ["ocean-peak-ridge", "ebb-and-flow"],
+    homeSlugs: ["ocean-peak-ridge", "searenity-now", "ebb-and-flow", "sea-glass-cottage", "heron-house"],
     localTitle: "Around Lincoln City",
     local: [
       { title: "Olivia Beach & Roads End", text: "Quiet sandy neighborhoods at the south and north ends of town — great for tide pools, kite-flying, and long sunset walks." },
-      { title: "Siletz Bay", text: "Calm water for kayaking, crabbing, and clamming, with harbor seals hauled out on the sandbar and beach fires at dusk." },
+      { title: "Siletz Bay & Cutler City", text: "Calm water for kayaking, crabbing, and clamming off Cutler City and the bayfront, with harbor seals hauled out on the sandbar and beach fires at dusk." },
       { title: "Glass float hunts", text: "Hand-blown glass floats are hidden along all seven miles of beach year-round — find one above the tide line and it's yours." },
       { title: "In town", text: "Chinook Winds Casino Resort, the Lincoln City Outlets, Devil's Lake, and a surprisingly good food and coffee scene are all minutes away." },
     ],
     faqs: [
-      { q: "Where are your Lincoln City vacation rentals located?", a: "In Lincoln City, Oregon — Ocean Peak Ridge is in the Olivia Beach community on the south side of town, and Ebb and Flow sits right on Siletz Bay. Both are minutes from the beach, the outlets, and Chinook Winds." },
+      { q: "Where are your Lincoln City vacation rentals located?", a: "We have five homes across Lincoln City, Oregon: Ocean Peak Ridge and Searenity Now in the Olivia Beach community, Ebb and Flow and Sea Glass Cottage on Siletz Bay, and Heron House in Cutler City. All are minutes from the beach, the outlets, and Chinook Winds." },
       { q: "Do the Lincoln City rentals have hot tubs?", a: "Yes. Every Step Away Lodging home, including our Lincoln City rentals, comes with a private hot tub." },
       { q: "Can I book a Lincoln City rental directly instead of through Airbnb or Vrbo?", a: "Yes — book directly at stepawaylodging.com for better rates, no extra platform service fees, and a local family to help you plan your stay." },
     ],
