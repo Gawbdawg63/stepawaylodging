@@ -5,6 +5,7 @@ import { getProperty, brand } from "@/lib/content";
 // Homes that have a digital welcome booklet at public/welcome/<slug>.pdf
 const BOOKLETS = new Set<string>([
   "ocean-peak-ridge",
+  "heron-house",
   "searenity-now",
   "ebb-and-flow",
   "americana",
