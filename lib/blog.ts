@@ -609,6 +609,26 @@ export const posts: BlogPost[] = [
       "There's really no wrong time to come, just a different coast waiting for you depending on when you show up. Whichever season calls to you, every Step Away Lodging home comes with a private hot tub to end the day in. Browse our homes and book direct at stepawaylodging.com to start planning your Lincoln City getaway.",
     ],
   },
+  {
+    slug: "festival-of-illusions-lincoln-city-spring-break",
+    title: "The Festival of Illusions: Lincoln City's Spring Break Magic Week",
+    date: "2026-12-14",
+    author: "Step Away Lodging",
+    excerpt:
+      "Every spring break, Chinook Winds Casino Resort fills a full week with magicians and illusionists. Here's what to expect — and how to pair it with the rest of a Lincoln City getaway.",
+    cover: "events/festival-of-illusions.jpg",
+    seoTitle: "Festival of Illusions, Lincoln City: Spring Break Magic Show Guide",
+    seoDescription:
+      "A guide to the Festival of Illusions at Chinook Winds Casino Resort in Lincoln City, Oregon — a spring-break week of magicians and illusionists, plus how to plan the rest of your coastal trip.",
+    body: [
+      "Spring break on the Oregon coast means unpredictable weather and happily empty beaches, and Lincoln City has built one of its best cool-weather traditions around exactly that combination. Every year during spring break week, Chinook Winds Casino Resort hosts the Festival of Illusions — a stretch of shows built entirely around magicians, illusionists, and variety performers, and it's become a genuine local favorite for filling a gray afternoon or evening with something memorable.",
+      "The lineup leans into every flavor of magic: close-up sleight of hand that has you leaning forward in your seat, big stage illusions with all the lights and theatrics, comedy magic for the kids, and plenty of audience participation that pulls a few lucky guests right up on stage. It's the kind of show that works for toddlers and grandparents in the same row, which is part of why it's stuck around as a spring-break staple.",
+      "It's also a smart hedge against coastal weather. Late March on the Oregon coast can swing from sunny and calm to a passing squall within the same afternoon, and a festival week built around an indoor showroom means you've always got a solid plan when the rain rolls in. Chinook Winds Casino Resort sits right on the beach in Lincoln City, so you can easily split the day — a walk on the sand and a bowl of chowder before the show, then dry off and settle in for the illusions once the weather turns.",
+      "A couple of practical notes if you're planning around it: exact dates and showtimes shift a little from year to year, so it's worth a quick check closer to your trip rather than penciling in an exact day too far ahead. Spring break overlaps across Oregon, Washington, and Idaho school calendars, which makes this one of the busier weeks on the coast — booking your home early goes a long way.",
+      "It also pairs naturally with the rest of what late March has to offer here: the second Whale Watch Week of the year, as gray whales head back north with their calves close to shore, and the first stretch of quieter, uncrowded beach walks before the summer season ramps up.",
+      "Whichever shows you catch, there's a private hot tub waiting back at the house to warm up in after a cool spring evening out. Browse our homes and book direct at stepawaylodging.com for your next Lincoln City getaway.",
+    ],
+  },
 ];
 
 const nowDate = () => new Date();
