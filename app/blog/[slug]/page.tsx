@@ -15,20 +15,23 @@ import PropertyCard from "@/components/PropertyCard";
 // Re-check hourly so a scheduled post becomes reachable promptly on its date.
 export const revalidate = 3600;
 
-// Render a body paragraph, turning Markdown-style internal links [label](/path)
-// into real <Link>s. Plain paragraphs are unaffected.
+// Render a body paragraph, turning Markdown-style links [label](/path) and
+// [label](https://…) into real links. Plain paragraphs are unaffected.
 function renderPara(text: string) {
-  const re = /\[([^\]]+)\]\((\/[^)]+)\)/g;
+  const re = /\[([^\]]+)\]\(((?:\/|https:\/\/)[^)]+)\)/g;
   const out: ReactNode[] = [];
   let last = 0;
   let m: RegExpExecArray | null;
   let k = 0;
   while ((m = re.exec(text)) !== null) {
     if (m.index > last) out.push(text.slice(last, m.index));
+    const cls = "text-[var(--sand-600)] underline underline-offset-2 transition hover:text-[var(--sea)]";
     out.push(
-      <Link key={k++} href={m[2]} className="text-[var(--sand-600)] underline underline-offset-2 transition hover:text-[var(--sea)]">
-        {m[1]}
-      </Link>,
+      m[2].startsWith("/") ? (
+        <Link key={k++} href={m[2]} className={cls}>{m[1]}</Link>
+      ) : (
+        <a key={k++} href={m[2]} target="_blank" rel="noopener" className={cls}>{m[1]}</a>
+      ),
     );
     last = m.index + m[0].length;
   }
@@ -96,7 +99,13 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           </div>
         )}
         <div className="mt-8 space-y-5 text-lg leading-relaxed text-[var(--foreground)]/90">
-          {p.body.map((para, i) => <p key={i}>{renderPara(para)}</p>)}
+          {p.body.map((para, i) =>
+            para.startsWith("## ") ? (
+              <h2 key={i} className="pt-4 font-display text-2xl text-[var(--sea)] sm:text-3xl">{para.slice(3)}</h2>
+            ) : (
+              <p key={i}>{renderPara(para)}</p>
+            ),
+          )}
         </div>
 
         {related.length > 0 && (

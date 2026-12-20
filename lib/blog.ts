@@ -10,13 +10,49 @@ export type BlogPost = {
   author: string;
   excerpt: string;
   cover?: string;
-  body: string[]; // paragraphs
+  body: string[]; // paragraphs; start one with "## " for a subheading, link with [label](/path) or [label](https://…)
   seoTitle?: string; // overrides the search <title> (on-page title is unchanged)
   seoDescription?: string; // overrides the search meta description
   relatedHomes?: string[]; // property slugs to feature at the end of the post
 };
 
 export const posts: BlogPost[] = [
+  {
+    slug: "skip-the-big-booking-sites-book-direct-oregon-coast",
+    title: "Book Direct, Stay Better: The Case for Skipping the Big Booking Sites",
+    date: "2026-12-20",
+    author: "Step Away Lodging",
+    excerpt:
+      "Why the best Oregon Coast stays start with booking direct: no platform service fee, a real person to talk to, and a host who knows the coast.",
+    cover: "homes/heron-house.jpg",
+    seoTitle: "Book Direct: Oregon Coast Vacation Rentals",
+    seoDescription:
+      "Why book an Oregon Coast vacation rental direct instead of through a big booking site? No platform service fee, a real person to ask, and a local host.",
+    // Direct bookings DO carry a cleaning fee, lodging tax and a 3.6% processing
+    // fee, so keep the price wording here to "no platform service fee".
+    body: [
+      "Everybody knows the big names. You type in \"Oregon Coast vacation rental,\" you land on one of the giant platforms, and you book. It feels normal — it's what most of us have always done. But if you've stayed at a few vacation rentals, you may have noticed that booking through a massive third-party site doesn't always get you a massive experience. Sometimes it's the opposite.",
+      "At Step Away Lodging, we think the best stays start with a simple decision: book direct. Here's the honest case for why.",
+      "## The part nobody puts on the sticker price",
+      "The large platforms are convenient, but that convenience is often sold back to you. Guest service fees can pile onto your total — sometimes 10% or more on top of the price of the stay.",
+      "Booking direct strips that away. There's no platform service fee, so you're not paying extra for the act of reserving. Cleaning, lodging tax, and card processing still apply, and you'll see the full total before you book.",
+      "## Direct means a direct line to us",
+      "This is the piece we care about most. When you book one of our homes — whether it's an ocean-view escape, a bayfront retreat, or one of our coziest Lincoln City hideaways — you're not messaging an app. You're talking to the actual people who manage the property.",
+      "That matters more than it sounds. Need an early check-in? Traveling with a grandparent who can't do stairs? Want to know if you'll hear the surf from the primary bedroom? Ask us. We answer, because we're the ones who know. A third-party platform can't give you that, no matter how slick the interface.",
+      "## Flexibility you don't get through a third party",
+      "When something comes up — and over enough trips, something always does — being a direct guest means you're dealing with a human who can actually help, not a support queue. We can work with you on timing, on questions, on the little adjustments that turn a good trip into an easy one. That relationship simply doesn't exist when a booking site sits between us and you. (Our [booking and cancellation policies](/policies) are all in one place, too.)",
+      "## Your host actually knows the coast",
+      "We don't manage homes all over the country from a laptop somewhere. We're on the Oregon Coast. We know when the tide's right for [hunting agates](/blog/beachcombing-oregon-coast-agates-sea-glass-driftwood), which nights the town fills up for a festival, and [where to send you for a good meal](/blog/where-to-eat-in-lincoln-city-oregon). Book direct, and that local knowledge comes standard with your stay.",
+      "## Where to find and book our homes",
+      "You can reserve [any of our homes](/homes) straight through this site — that's always the most direct route, and usually the best price. If you like to compare options across the coast first, we're proud to be featured on [BeachCombers NW](https://www.beachcombersnw.com/homes/oregon-coast-vacation-rentals), a book-direct marketplace for Pacific Northwest coast rentals. It lets you browse homes from managers who want you to book direct — like us — all in one place, then connect straight to the people behind each property.",
+      "Either way, you end up where you should: booking with the host, not the middleman.",
+      "## The bottom line",
+      "Booking direct isn't about being anti-technology or chasing a coupon. It's about getting a better stay — a fair price, a real person to talk to, and a host who's genuinely invested in your trip because it's our name on the door, not a platform's.",
+      "So next time the coast is calling, step away from the big booking sites. Come straight to us.",
+      "[See our Oregon Coast homes and book direct →](/homes)",
+    ],
+    relatedHomes: ["ocean-peak-ridge", "heron-house"],
+  },
   {
     slug: "whale-watching-oregon-coast-lincoln-city",
     title: "Whale Watching on the Oregon Coast: A Lincoln City Guide",
