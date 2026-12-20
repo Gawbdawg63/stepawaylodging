@@ -4,13 +4,13 @@ import { createHash } from "node:crypto";
 import { brand, properties } from "@/lib/content";
 import { getReviews, reviewMatchesHome, type Review } from "@/lib/reviews";
 import { homeCoverPhotos } from "@/lib/social/cards";
-import { DIRECT, HOLIDAYS, HOMES, HOST, INSPO, LOCAL, type SocialHome } from "@/lib/social/content";
+import { DIRECT, HOLIDAYS, HOMES, HOST, INSPO, LOCAL, TOPICS, type SocialHome } from "@/lib/social/content";
 
 // Works out today's post from the date alone (no database): the weekday sets
 // the theme, the week number sets which entry and which design.
 
 export const KINDS = ["home", "local", "direct", "host", "review", "inspo"] as const;
-export type PostKind = (typeof KINDS)[number] | "holiday";
+export type PostKind = (typeof KINDS)[number] | "holiday" | "topic";
 const KIND_BY_DAY: PostKind[] = ["inspo", "home", "local", "direct", "home", "host", "review"]; // Sun..Sat
 
 export type TodaysPost = {
@@ -54,6 +54,25 @@ export async function pickTodaysPost(
   const holiday = opts.forced ? undefined : HOLIDAYS[date];
   if (holiday)
     return { kind: "holiday", images: [card({ type: "holiday", id: date })], caption: say(holiday.caption, tags(...holiday.tags)) };
+
+  const today = pacificDay(now);
+  const topic = opts.forced ? undefined : TOPICS[today];
+  if (topic) {
+    const p = findHome(topic.home);
+    const h = HOMES.find((x) => x.slug === topic.home)!;
+    const s = Object.keys(TOPICS).indexOf(today);
+    return {
+      kind: "topic",
+      images: [
+        card({ type: "topic", id: today, s }),
+        card({ type: "tips", id: today, s }),
+        card({ type: "home", id: h.slug, s }),
+        ...[1, 2, 4].filter((k) => k >= homeCoverPhotos(s)).map((k) => card({ type: "photo", id: h.slug, p: k })),
+        card({ type: "details", id: h.slug, s }),
+      ],
+      caption: say(topic.caption, `🏡 ${topic.stay}\nSleeps ${p.stats.sleeps}.`, "Check dates and book with us at stepawaylodging.com (link in bio)", tags(...topic.tags)),
+    };
+  }
 
   if (kind === "local") {
     const inSeason = LOCAL.map((_, i) => i).filter((i) => LOCAL[i]!.months?.includes(day.getUTCMonth() + 1) ?? true);

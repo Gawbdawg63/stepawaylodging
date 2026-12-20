@@ -77,9 +77,9 @@ export const HOMES: SocialHome[] = [
 // Tuesday: something to do here. `months` (1-12) keeps it in season.
 export const LOCAL: { label: string; title: string; note: string; photo: string; months?: number[]; caption: string }[] = [
   {
-    label: "On the beach", title: "Find a glass float. Keep it.", note: "Hidden on Lincoln City beaches, fall through Memorial Day",
-    photo: "events/glass-floats.jpg", months: [11, 12, 1, 2, 3, 4, 5],
-    caption: "There are hand-blown glass floats hidden on the beach in Lincoln City right now. Find one and it's yours. 🔮\n\nOur tip: go early, go after a high tide, and bring a kid. They're better at this than we are.",
+    label: "On the beach", title: "Find a glass float. Keep it.", note: "Hidden on Lincoln City beaches all year",
+    photo: "events/glass-floats.jpg",
+    caption: "All year long, hand-blown glass floats get hidden on the beach in Lincoln City. Find one and it's yours. 🔮\n\nOur tip: look above the high tide line, and bring a kid. They're better at this than we are.",
   },
   {
     label: "Offshore", title: "The gray whales are going by.", note: "Best odds late December into January",
@@ -151,5 +151,89 @@ export const HOLIDAYS: Record<string, { layout: "lights" | "tree"; photo: string
     // Photo: Eugenia Pan'kiv on Unsplash (free licence). Not one of our homes, so don't say it is.
     layout: "tree", photo: "social/christmas-tree.jpg@top", tags: ["merrychristmas", "oregoncoastlife"],
     caption: "Merry Christmas from our family to yours. 🎄\n\nThank you to everyone who stayed with us this year, and to the owners who trust us with their homes.\n\nSee you at the beach.",
+  },
+};
+
+// What people are searching for right now, by exact date. Each replaces that
+// day's usual post once: a cover, three tips, then a home that suits the topic.
+// Researched 2026-12-20 (Google suggestions, Explore Lincoln City, Oregon State
+// Parks, Oregon King Tides Project, 2027 travel trend reports). Recheck event
+// dates before reusing an entry.
+export type Topic = {
+  label: string; title: string; note: string; photo: string; // cover
+  tipsTitle: string; tips: [string, string][]; // second slide
+  home: string; // slug in HOMES
+  caption: string; stay: string; tags: string[];
+};
+export const TOPICS: Record<string, Topic> = {
+  "2026-12-27": {
+    label: "December 27 to 31", title: "It’s Whale Watch Week.", note: "Depoe Bay and all along the Oregon Coast", photo: "homes/barefoot-carriage-house/18.jpg",
+    tipsTitle: "How to spot a whale", tips: [["Go between 10 and 1", "Trained volunteers are at 15 spots along the coast."], ["Start in Depoe Bay", "The Whale Watching Center is open 10 to 4 this week."], ["Look for the puff", "Find the spout first, then bring up the binoculars."]],
+    home: "americana", tags: ["whalewatching", "depoebay", "graywhale", "oregoncoastwinter"],
+    caption: "Whale watching on the Oregon Coast doesn't get easier than this week. 🐋\n\nWinter Whale Watch Week runs through Thursday, December 31. Volunteers are out from 10 to 1 each day to help you spot gray whales heading south, and the Whale Watching Center in Depoe Bay is open 10 to 4.",
+    stay: "Our Americana in Lincoln Beach is just up the road from Depoe Bay, with ocean-view decks and a hot tub for after.",
+  },
+  "2026-12-29": {
+    label: "January 1 to 3", title: "100 glass floats. Finders, keepers.", note: "New Year’s weekend, Lincoln City beaches", photo: "events/glass-float-drop.jpg",
+    tipsTitle: "Where to look", tips: [["Above the high tide line", "And below the beach embankment. Not in the grass."], ["Anywhere on seven miles", "From Roads End down to Siletz Bay."], ["One per household, per year", "Then leave the next one for somebody else."]],
+    home: "searenity-now", tags: ["glassfloats", "finderskeepers", "lincolncity", "newyearsweekend"],
+    caption: "Start 2027 with a treasure hunt. 🔮\n\nLincoln City is dropping 100 glass floats on the beach January 1 to 3 for the new Finders Keepers season. Find one and it's yours.\n\nMiss it? Floats get hidden all year, rain or shine. Drops pause for big surf, so check conditions first.",
+    stay: "Searenity Now is steps from the beach in Olivia Beach, with a bunk room for your best float hunters.",
+  },
+  "2027-01-05": {
+    label: "A quiet trip", title: "Go where nobody needs you.", note: "A big travel trend for 2027", photo: "hero.jpg",
+    tipsTitle: "A very short to-do list", tips: [["Walk to the beach", "Leave the phone on the counter."], ["Walk back slowly", "Pick up a rock. Put it in your pocket."], ["Get in the hot tub", "That was the whole list."]],
+    home: "barefoot-carriage-house", tags: ["quietgetaway", "slowtravel", "couplesgetaway", "oregoncoastwinter"],
+    caption: "Quiet getaways are one of the big travel trends for 2027. The Oregon Coast in January has been doing this for years. 🤫\n\nWinter beach, wool socks, no plans.",
+    stay: "Barefoot Carriage House is made for two: a queen bed, a private deck, a hot tub, and a path to the sand.",
+  },
+  "2027-01-07": {
+    label: "Siletz Bay", title: "Catch your own crab dinner.", note: "Crabbing on Siletz Bay, Lincoln City", photo: "homes/heron-house/38.jpg",
+    tipsTitle: "Before you drop a trap", tips: [["Check that it’s open", "Shellfish safety hotline: (800) 448-2474."], ["Get a shellfish license", "Then read up on the size and catch limits."], ["Clean crab before cooking", "Oregon recommends taking the guts out first."]],
+    home: "ebb-and-flow", tags: ["crabbing", "dungenesscrab", "siletzbay", "oregoncoastcrabbing"],
+    caption: "Is crabbing open on the Oregon Coast? That can change fast, so call the shellfish safety hotline the day you go: (800) 448-2474. 🦀\n\nIf it's open, Siletz Bay is a calm place to learn. Bring a license, warm gloves and some patience.",
+    stay: "Ebb and Flow sits right on Siletz Bay, and the crab traps come with the house. So do the instructions.",
+  },
+  "2027-01-12": {
+    label: "Rain in the forecast?", title: "Good. You have a hot tub.", note: "Lincoln City homes with private hot tubs", photo: "homes/heron-house/03.jpg",
+    tipsTitle: "A rainy day, done right", tips: [["Morning: go look at the waves", "From somewhere high and dry."], ["Afternoon: shops and chowder", "Antiques, glass art, something hot in a bowl."], ["Evening: hot tub in the rain", "It’s better in the rain. Ask anyone here."]],
+    home: "heron-house", tags: ["hottub", "lincolncity", "rainyday", "beachhousewithhottub"],
+    caption: "Looking for a Lincoln City rental with a private hot tub? In January, that's the most important room in the house. ♨️\n\nRain on your face, warm everywhere else.",
+    stay: "Heron House has a private hot tub, two firepits and big windows over the water, with room for the whole family.",
+  },
+  "2027-01-19": {
+    label: "January 20 to 24", title: "The king tides are coming.", note: "The highest tides of the season", photo: "homes/barefoot-carriage-house/13.jpg",
+    tipsTitle: "See them safely", tips: [["Watch from up high", "Stay off the beach, the rocks and the jetties."], ["Check your tide table", "Get there about an hour before high tide."], ["Try the Depoe Bay seawall", "Stand well back. Big waves come over the top."]],
+    home: "ocean-peak-ridge", tags: ["kingtides", "depoebay", "stormwatching", "oregoncoastwinter"],
+    caption: "King tides hit the Oregon Coast January 20 to 24. 🌊\n\nThese are some of the highest tides of the year. Watch from high ground, keep kids and dogs close, and never turn your back on the ocean.",
+    stay: "Or watch the ocean with a blanket on. Ocean Peak Ridge has ocean views from all three floors.",
+  },
+  "2027-01-21": {
+    label: "Lincoln City with kids", title: "Beach first. Naps later.", note: "Easy family days on the Oregon Coast", photo: "homes/barefoot-carriage-house/09.jpg",
+    tipsTitle: "Three easy wins", tips: [["Hunt for glass floats", "They’re hidden on the beach all year."], ["Fly a kite", "We’ve never once run out of wind."], ["Bring dry clothes", "Then bring a second set of dry clothes."]],
+    home: "americana", tags: ["familytravel", "oregoncoastwithkids", "beachwithkids", "familyvacation"],
+    caption: "Things to do in Lincoln City with kids: throw rocks in the ocean, dig a hole, look for glass floats, repeat. 🪣\n\nYou don't need much of a plan. You do need extra socks.",
+    stay: "Americana in Lincoln Beach has four beach cruisers, foosball and board games, and a hot tub for the grown-ups.",
+  },
+  "2027-01-26": {
+    label: "Oregon Coast with dogs", title: "Yes, bring the dog.", note: "A dog-friendly beach house in Lincoln City", photo: "homes/ebb-and-flow/02.jpg",
+    tipsTitle: "Packing for the dog", tips: [["Three towels", "One for the sand. Two for the second trip."], ["A leash and bags", "Dogs are welcome on Oregon’s public beaches."], ["Their own blanket", "So they know which spot is theirs."]],
+    home: "ebb-and-flow", tags: ["dogfriendly", "petfriendlytravel", "oregoncoastwithdogs", "beachdog"],
+    caption: "Looking for a pet-friendly vacation rental in Lincoln City? We know a good one. 🐾\n\nWe welcome one dog, up to 50 pounds, at our pet-friendly homes. Tell us their name when you book.",
+    stay: "Ebb and Flow is right on Siletz Bay. Open the door and there's the beach.",
+  },
+  "2027-02-02": {
+    label: "February 5 to 15", title: "Old treasures, new floats.", note: "Lincoln City Retro Expo", photo: "events/retro-expo.jpg",
+    tipsTitle: "Two hunts in one trip", tips: [["In the shops", "Antique and vintage stores all over town."], ["On the beach", "100 Japanese antique-style glass floats."], ["At the house", "Show off what you found. Argue over who won."]],
+    home: "beach-bungalow-by-the-sea", tags: ["retroexpo", "antiques", "vintagefinds", "glassfloats"],
+    caption: "The Lincoln City Retro Expo is February 5 to 15. 🏺\n\nHunt through the antique shops, then hunt the beach for 100 Japanese antique-style glass floats dropped just for the event.",
+    stay: "Beach Bungalow…by the Sea has two bedrooms, a fireplace and a hot tub for tired treasure hunters.",
+  },
+  "2027-02-04": {
+    label: "February 14 is a Sunday", title: "Stay for the long weekend.", note: "Presidents’ Day is the Monday after Valentine’s", photo: "homes/americanas-paris-suite/16.jpg",
+    tipsTitle: "Valentine’s, the easy way", tips: [["Skip the dinner rush", "Make pasta in your socks."], ["Catch the sunset", "It’s before six, so no late night needed."], ["Finish in the hot tub", "Phones stay inside."]],
+    home: "americanas-paris-suite", tags: ["valentinesday", "romanticgetaway", "couplesgetaway", "oregoncoastgetaway"],
+    caption: "Valentine's Day is a Sunday this year, and Monday is Presidents' Day. That's a whole long weekend on the Oregon Coast. 💛\n\nNo reservations, no shoes.",
+    stay: "Americana's Paris Suite is a romantic little place for two, with a king bed, a fireplace and a hot tub.",
   },
 };

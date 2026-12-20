@@ -240,6 +240,30 @@ export async function localCard(style: number, d: LocalData, photo: Photo, logo:
   );
 }
 
+// Second swipe slide of a topic post: three quick tips.
+export async function tipsCard(style: number, title: string, tips: [string, string][], logo: Logos): Card {
+  const [bg, fg, soft, dot, dark] = turn([[SEA, WHITE, FOAM, SAND, true], [DUNE, SEA, INK, SEA, false], [CREAM, SEA, MUTED, SAND, false]] as const, style);
+  return (
+    <Page bg={bg}>
+      <div style={abs(72, 80, W - 144, 1090, { flexDirection: "column", justifyContent: "space-between" })}>
+        <div style={serif(fit(title, [[18, 132], [99, 112]]), fg)}>{title}</div>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          {tips.map(([t, s]) => (
+            <div key={t} style={{ display: "flex", marginTop: 56 }}>
+              <div style={{ display: "flex", width: 14, backgroundColor: dot, borderRadius: 7 }} />
+              <div style={{ display: "flex", flexDirection: "column", marginLeft: 40, width: 880 }}>
+                <div style={sans(52, fg, { fontFamily: "InterB", lineHeight: 1.2 })}>{t}</div>
+                <div style={sans(38, soft, { marginTop: 10, textWrap: "balance" })}>{s}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <Foot logo={dark ? logo.white : logo.sea} color={fg} />
+    </Page>
+  );
+}
+
 // ---- guest review ---------------------------------------------------------
 
 export type ReviewData = { quote: string; who: string; home: string };
