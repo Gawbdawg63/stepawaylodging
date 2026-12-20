@@ -73,20 +73,6 @@ export const posts: BlogPost[] = [
     relatedHomes: ["ocean-peak-ridge", "ebb-and-flow", "heron-house"],
   },
   {
-    slug: "book-direct-with-step-away-lodging",
-    title: "Why Book Direct with Step Away Lodging",
-    date: "2026-08-05",
-    author: "Step Away Lodging",
-    excerpt:
-      "Skip the platform fees and book straight through us — better rates, real local help, and homes we care for ourselves.",
-    cover: "photos/photo-14.jpg",
-    body: [
-      "When you book one of our homes directly at stepawaylodging.com, you're dealing with the people who actually care for the property — not a faceless platform. That means better rates without the extra service fees, and a real person to call if you need anything during your stay.",
-      "Every Step Away Lodging home is locally managed and personally looked after. We know which beach access is closest, where to grab the best clam chowder, and when the tide is right for finding glass floats.",
-      "Booking direct also means flexibility. Have a question before you reserve? Just send us an inquiry — we're happy to help you pick the home that fits your group.",
-    ],
-  },
-  {
     slug: "glass-floats-guide-lincoln-city",
     title: "A Local's Guide to Finding Glass Floats in Lincoln City",
     date: "2026-07-20",

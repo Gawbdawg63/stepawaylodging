@@ -34,6 +34,13 @@ const nextConfig: NextConfig = {
       { source: "/oregon-coast-:id(\\d+)", destination: "/homes", permanent: true },
       { source: "/central-oregon-:id(\\d+)", destination: "/central-oregon", permanent: true },
       { source: "/list-with-step-away-:id(\\d+)", destination: "/owners", permanent: true },
+
+      // Short August 2026 post, replaced by the fuller one on the same topic
+      {
+        source: "/blog/book-direct-with-step-away-lodging",
+        destination: "/blog/skip-the-big-booking-sites-book-direct-oregon-coast",
+        permanent: true,
+      },
     ];
   },
 };
