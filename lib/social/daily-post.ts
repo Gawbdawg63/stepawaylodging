@@ -4,13 +4,13 @@ import { createHash } from "node:crypto";
 import { brand, properties } from "@/lib/content";
 import { getReviews, reviewMatchesHome, type Review } from "@/lib/reviews";
 import { homeCoverPhotos } from "@/lib/social/cards";
-import { DIRECT, HOMES, HOST, INSPO, LOCAL, type SocialHome } from "@/lib/social/content";
+import { DIRECT, HOLIDAYS, HOMES, HOST, INSPO, LOCAL, type SocialHome } from "@/lib/social/content";
 
 // Works out today's post from the date alone (no database): the weekday sets
 // the theme, the week number sets which entry and which design.
 
 export const KINDS = ["home", "local", "direct", "host", "review", "inspo"] as const;
-export type PostKind = (typeof KINDS)[number];
+export type PostKind = (typeof KINDS)[number] | "holiday";
 const KIND_BY_DAY: PostKind[] = ["inspo", "home", "local", "direct", "home", "host", "review"]; // Sun..Sat
 
 export type TodaysPost = {
@@ -49,6 +49,11 @@ export async function pickTodaysPost(
   const card = (q: Record<string, string | number>) => `${origin}/api/social/card?${new URLSearchParams(Object.entries(q).map(([k, v]) => [k, String(v)]))}`;
   const tags = (...t: string[]) => ["stepawaylodging", "oregoncoast", "lincolncityoregon", ...t].map((x) => `#${x}`).join(" ");
   const say = (...parts: string[]) => parts.join("\n\n");
+
+  const date = pacificDay(now).slice(5);
+  const holiday = opts.forced ? undefined : HOLIDAYS[date];
+  if (holiday)
+    return { kind: "holiday", images: [card({ type: "holiday", id: date })], caption: say(holiday.caption, tags(...holiday.tags)) };
 
   if (kind === "local") {
     const inSeason = LOCAL.map((_, i) => i).filter((i) => LOCAL[i]!.months?.includes(day.getUTCMonth() + 1) ?? true);

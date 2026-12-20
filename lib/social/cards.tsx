@@ -458,3 +458,49 @@ export async function inspoCard(style: number, line: string, photo: Photo, logo:
     </Page>
   );
 }
+
+// ---- holidays -------------------------------------------------------------
+
+const svgUri = (w: number, h: number, body: string) =>
+  `data:image/svg+xml;base64,${Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`).toString("base64")}`;
+const BERRY = "#b8433a";
+
+// Bulbs hanging from two swags of wire.
+function stringLights(): string {
+  const swag = (x: number, w: number, y: number, sag: number) => ({ d: `M${x} ${y} Q${x + w / 2} ${y + sag * 2} ${x + w} ${y}`, at: (t: number) => [x + w * t, y + sag * 4 * t * (1 - t)] as const });
+  const swags = [swag(-40, 600, 30, 80), swag(560, 560, 30, 80)];
+  const bulbs = swags.flatMap((s, k) => [0.1, 0.26, 0.42, 0.58, 0.74, 0.9].map((t, j) => {
+    const [x, y] = s.at(t);
+    const c = turn([DUNE, BERRY, FOAM, SAND], j + k * 2);
+    return `<circle cx="${x}" cy="${y + 42}" r="72" fill="url(#l${c.slice(1)})"/><rect x="${x - 8}" y="${y - 3}" width="16" height="18" rx="3" fill="${INK}"/><path d="M${x} ${y + 66} C${x - 26} ${y + 46} ${x - 17} ${y + 14} ${x} ${y + 14} C${x + 17} ${y + 14} ${x + 26} ${y + 46} ${x} ${y + 66}Z" fill="${c}"/>`;
+  }));
+  const glows = [DUNE, BERRY, FOAM, SAND].map((c) => `<radialGradient id="l${c.slice(1)}"><stop offset="0" stop-color="${c}" stop-opacity="0.55"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join("");
+  return svgUri(W, 230, `<defs>${glows}</defs>` + swags.map((s) => `<path d="${s.d}" fill="none" stroke="${INK}" stroke-width="5"/>`).join("") + bulbs.join(""));
+}
+
+export async function holidayCard(layout: "lights" | "tree", photo: Photo, logo: Logos): Card {
+  if (layout === "lights") {
+    const a = await photo(0, W, 700);
+    return (
+      <Page bg={SEA}>
+        <div style={abs(0, 0, W, 230)}><Img src={stringLights()} w={W} h={230} /></div>
+        <div style={abs(64, 225, W - 128, 270, { alignItems: "center", justifyContent: "center" })}>
+          <div style={serif(124, WHITE, { textAlign: "center", justifyContent: "center", lineHeight: 1.02 })}>Silent night, loud ocean.</div>
+        </div>
+        <div style={abs(0, 520, W, 700)}><Img src={a} w={W} h={700} /></div>
+        <Foot logo={logo.white} color={DUNE} y={1255} />
+      </Page>
+    );
+  }
+  const a = await photo(0, 616, 916);
+  return (
+    <Page bg={SEA}>
+      <div style={abs(208, 48, 664, 964, { backgroundColor: WHITE, padding: 24 })}><Img src={a} w={616} h={916} /></div>
+      <div style={abs(64, 1018, W - 128, 220, { flexDirection: "column", alignItems: "center", justifyContent: "center" })}>
+        <div style={serif(114, WHITE, { textWrap: "wrap" })}>Merry Christmas</div>
+        <div style={sans(40, DUNE, { marginTop: 10 })}>from our family to yours</div>
+      </div>
+      <Foot logo={logo.white} color={WHITE} y={1250} />
+    </Page>
+  );
+}

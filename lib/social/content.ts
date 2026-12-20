@@ -140,3 +140,16 @@ export const INSPO: { line: string; photo: string; caption: string }[] = [
   { line: "Sit here. Do\u00a0nothing.", photo: "homes/ebb-and-flow/09.jpg", caption: "Today's plan: sit here, do nothing, repeat after lunch. 🪑" },
   { line: "One more sunset.", photo: "homes/americanas-paris-suite/18.jpg", caption: "Just one more sunset, and then we'll pack the car. 🌅" },
 ];
+
+// Dates ("MM-DD") that take over from the usual weekday post, every year.
+export const HOLIDAYS: Record<string, { layout: "lights" | "tree"; photo: string; caption: string; tags: string[] }> = {
+  "12-24": {
+    layout: "lights", photo: "homes/barefoot-carriage-house/11.jpg", tags: ["christmaseve", "oregoncoastlife"],
+    caption: "Silent night, loud ocean. 🌊\n\nWherever you are tonight, we hope the fire's going and somebody you love is in the next room. Merry Christmas Eve from the Oregon Coast.",
+  },
+  "12-25": {
+    // Photo: Eugenia Pan'kiv on Unsplash (free licence). Not one of our homes, so don't say it is.
+    layout: "tree", photo: "social/christmas-tree.jpg@top", tags: ["merrychristmas", "oregoncoastlife"],
+    caption: "Merry Christmas from our family to yours. 🎄\n\nThank you to everyone who stayed with us this year, and to the owners who trust us with their homes.\n\nSee you at the beach.",
+  },
+};

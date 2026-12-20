@@ -15,6 +15,7 @@ const sendHour = (day: string) => 9 + ([...day].reduce((h, c) => (h * 31 + c.cha
 // One Facebook + Instagram post a day:
 //   Mon/Thu a home, Tue something to do here, Wed book direct, Fri who we are
 //   (and an invitation to owners), Sat a guest review, Sun a line and a view.
+//   Holidays in lib/social/content.ts replace that day's usual post.
 //
 // Nothing is posted unless SOCIAL_AUTOPOST=on; otherwise this reports what it
 // would have posted. Needs FB_PAGE_ID, FB_PAGE_ACCESS_TOKEN and CRON_SECRET.

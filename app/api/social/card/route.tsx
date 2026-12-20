@@ -4,8 +4,8 @@ import type { ReactElement } from "react";
 import { brand } from "@/lib/content";
 import { getReviews } from "@/lib/reviews";
 import { loadGoogleFont } from "@/lib/social/fonts";
-import { H, W, detailsCard, homeCard, inspoCard, localCard, messageCard, reviewCard, type Photo } from "@/lib/social/cards";
-import { DIRECT, HOMES, HOST, INSPO, LOCAL } from "@/lib/social/content";
+import { H, W, detailsCard, holidayCard, homeCard, inspoCard, localCard, messageCard, reviewCard, type Photo } from "@/lib/social/cards";
+import { DIRECT, HOLIDAYS, HOMES, HOST, INSPO, LOCAL } from "@/lib/social/content";
 import { findHome, reviewId, usableReview } from "@/lib/social/daily-post";
 import { assetOrigin } from "@/lib/social/origin";
 
@@ -36,8 +36,8 @@ async function logos(origin: string) {
 const jpeg = (b: Buffer) => new Response(new Uint8Array(b), { headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=3600" } });
 const notFound = () => new Response("Not found", { status: 404 });
 
-// GET /api/social/card?type=home|details|photo|local|direct|host|review|inspo
-//   &id=<home slug or review id>  &i=<entry>  &s=<design>  &p=<photo>
+// GET /api/social/card?type=home|details|photo|local|direct|host|review|inspo|holiday
+//   &id=<home slug, review id or holiday date>  &i=<entry>  &s=<design>  &p=<photo>
 // Public, because Facebook and Instagram fetch it. Only ever draws our own
 // photos and words, chosen by index.
 export async function GET(req: Request) {
@@ -73,6 +73,10 @@ export async function GET(req: Request) {
       if (!d) return notFound();
       el = await messageCard(d.layout, photos([d.photo]), logo, brand.phone);
     }
+  } else if (type === "holiday") {
+    const d = Object.hasOwn(HOLIDAYS, id) ? HOLIDAYS[id] : undefined;
+    if (!d) return notFound();
+    el = await holidayCard(d.layout, photos([d.photo]), logo);
   } else if (type === "review") {
     const r = (await getReviews()).reviews.find((x) => reviewId(x) === id);
     const h = r && usableReview(r);
