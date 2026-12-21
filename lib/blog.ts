@@ -651,6 +651,26 @@ export const posts: BlogPost[] = [
       "Whichever shows you catch, there's a private hot tub waiting back at the house to warm up in after a cool spring evening out. Browse our homes and book direct at stepawaylodging.com for your next Lincoln City getaway.",
     ],
   },
+  {
+    slug: "yachats-cape-perpetua-day-trip-thors-well",
+    title: "A Day Trip to Yachats & Cape Perpetua: Thor's Well, Devil's Churn & Tide Pools",
+    date: "2026-12-21",
+    author: "Step Away Lodging",
+    excerpt:
+      "About an hour south of Lincoln City, Yachats and the Cape Perpetua Scenic Area pack dramatic ocean blowholes, old-growth forest, and tide pools into one unforgettable day on the central Oregon coast.",
+    cover: "photos/photo-13.jpg",
+    seoTitle: "Yachats & Cape Perpetua Day Trip from Lincoln City, Oregon",
+    seoDescription:
+      "A local's guide to a Yachats and Cape Perpetua day trip from Lincoln City — Thor's Well, Devil's Churn, old-growth forest trails, and tide pools on the central Oregon coast.",
+    body: [
+      "Most of our go-to day trips from Lincoln City stay close — Depoe Bay, Newport, Pacific City. But if you've got a full day to spend and don't mind a longer drive, it's worth continuing south past Newport and Waldport to Yachats and the Cape Perpetua Scenic Area. It's about an hour or so down Highway 101, and it delivers some of the most dramatic scenery anywhere on the Oregon coast.",
+      "Cape Perpetua itself is a U.S. Forest Service scenic area built around one of the highest points you can reach by road directly on the Oregon coastline. A short drive or hike up to the overlook rewards you with a sweeping view up and down miles of coastline, and the surrounding forest is a hushed stand of old-growth Sitka spruce and western hemlock, laced with short, well-marked trails that make it easy to stretch your legs between stops. The Forest Service visitor center near the highway is a good first stop for trail maps and a feel for the area before you set out.",
+      "The real showstoppers, though, are down at the water. Thor's Well is a saltwater sinkhole worn into the basalt shelf that appears, at the right tide, to be endlessly draining the ocean into itself — water rushes in, disappears, and surges back out in a hypnotic, slightly unnerving show. A short walk away, Devil's Churn is a narrow, steep-walled chasm where incoming waves get squeezed and explode into spray and foam. Both are spectacular, and both demand real respect: this stretch of shoreline has a history of rogue waves catching visitors off guard. View them from the established viewpoints and trails, keep well back from the edge, never turn your back on the ocean, and skip it entirely if the surf is rough or the tide is high.",
+      "Yachats itself, the little town the whole area is named for, is worth slowing down for on its own. It's a compact, walkable place right on the water, with a rocky shoreline made for tide pooling at low tide and the well-loved 804 Trail tracing the coastline along the edge of town for an easy, scenic stroll. A handful of small shops and places to eat make it an easy spot to warm up with something hot before the drive back north.",
+      "Because it's a longer drive than our usual day trips, give yourself the whole day rather than squeezing it into an afternoon, and check a tide table before you go — low tide opens up the tide pools, while the Thor's Well and Devil's Churn show is often best viewed on an incoming tide from a safe distance. Bring layers, since the exposed headland catches wind even on a calm day, and consider breaking up the drive with a stop in Newport or Depoe Bay along the way.",
+      "However far south you wander, there's a warm home and a private hot tub waiting back in Lincoln City at the end of the day. Browse our homes and book direct at stepawaylodging.com for your next central Oregon coast adventure.",
+    ],
+  },
 ];
 
 const nowDate = () => new Date();
