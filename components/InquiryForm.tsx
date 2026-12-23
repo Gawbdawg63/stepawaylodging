@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { trackMeta } from "@/lib/meta-pixel";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -31,6 +32,7 @@ export default function InquiryForm({
           `Check-in: ${data.arrival}\nCheck-out: ${data.departure}\nGuests: ${data.guests}\n\n${data.message}`
       );
       trackEvent("generate_lead", { home: propertyName, method: "email" });
+      trackMeta("Lead", { content_name: propertyName, method: "email" });
       window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
       return;
     }
@@ -44,6 +46,7 @@ export default function InquiryForm({
       });
       if (!res.ok) throw new Error("failed");
       trackEvent("generate_lead", { home: propertyName, method: "form" });
+      trackMeta("Lead", { content_name: propertyName, method: "form" });
       setStatus("success");
       form.reset();
     } catch {
