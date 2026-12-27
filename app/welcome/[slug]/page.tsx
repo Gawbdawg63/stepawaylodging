@@ -43,6 +43,12 @@ export default async function WelcomePage({
   const name = getProperty(slug)?.name ?? "your home";
   const pdf = `/welcome/${slug}.pdf`;
 
+  // Maxwell's direct line only fronts the three Step Away–managed homes;
+  // the other homes use the main Step Away number.
+  const MAXWELL_HOMES = new Set(["heron-house", "searenity-now", "ocean-peak-ridge"]);
+  const phoneDisplay = MAXWELL_HOMES.has(slug) ? "(541) 961-4703" : "(541) 921-8885";
+  const phoneTel = MAXWELL_HOMES.has(slug) ? "+15419614703" : "+15419218885";
+
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-[var(--sea)] px-5 py-14 text-center text-white">
       <div className="w-full max-w-md">
@@ -70,7 +76,7 @@ export default async function WelcomePage({
 
         <div className="mt-9 text-sm text-white/80">
           <p>Need anything during your stay?</p>
-          <a href="tel:+15419218885" className="mt-1 inline-block font-display text-2xl text-white">(541) 921-8885</a>
+          <a href={`tel:${phoneTel}`} className="mt-1 inline-block font-display text-2xl text-white">{phoneDisplay}</a>
           <p className="mt-1 text-white/60">Call or text us anytime</p>
         </div>
       </div>
