@@ -12,6 +12,7 @@ const footerLinks = [
   { href: "/central-oregon", label: "Central Oregon" },
   { href: "/owners", label: "For Owners" },
   { href: "/policies", label: "Policies" },
+  { href: "/privacy", label: "Privacy Policy" },
 ];
 
 export default function Footer({ subtitle }: { subtitle?: string }) {

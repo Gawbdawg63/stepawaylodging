@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { trackMeta } from "@/lib/meta-pixel";
@@ -101,6 +102,7 @@ export default function InquiryForm({
         <button type="submit" disabled={status === "submitting"} className="w-full rounded-full bg-[var(--sea)] px-6 py-3.5 font-semibold text-white transition hover:bg-[var(--sea-700)] disabled:opacity-60">
           {status === "submitting" ? "Sending…" : "Send inquiry"}
         </button>
+        <p className="text-center text-xs text-[var(--muted)]">See our <Link href="/privacy" className="underline">Privacy Policy</Link>.</p>
       </form>
       <style>{`.fld{width:100%;border:1px solid var(--border);border-radius:.75rem;padding:.65rem .8rem;background:#fff;color:var(--foreground);outline:none}.fld:focus{border-color:var(--sea);box-shadow:0 0 0 2px var(--sea-100)}`}</style>
     </div>

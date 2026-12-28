@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { brand } from "@/lib/content";
 
@@ -53,6 +54,9 @@ export default function EmailSignup() {
               {status === "sending" ? "Joining…" : "Join"}
             </button>
           </form>
+        )}
+        {status !== "done" && (
+          <p className="mt-3 text-xs text-[var(--muted)]">Unsubscribe anytime. See our <Link href="/privacy" className="underline">Privacy Policy</Link>.</p>
         )}
         {status === "error" && (
           <p className="mt-3 text-sm text-red-600">Something went wrong. Please try again, or email us at {brand.email}.</p>

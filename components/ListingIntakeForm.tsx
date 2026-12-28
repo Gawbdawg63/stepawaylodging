@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { brand, owners } from "@/lib/content";
 
@@ -387,7 +388,7 @@ export default function ListingIntakeForm() {
           {status === "submitting" ? "Sending…" : uploading ? "Photos still uploading…" : "Submit my home details"}
         </button>
         <p className="text-center text-xs text-[var(--muted)]">
-          Your progress saves automatically in this browser. Only your name, email, and city are required — send us the rest as you have it.
+          Your progress saves automatically in this browser. Only your name, email, and city are required — send us the rest as you have it. See our <Link href="/privacy" className="underline">Privacy Policy</Link>.
         </p>
       </div>
     </form>

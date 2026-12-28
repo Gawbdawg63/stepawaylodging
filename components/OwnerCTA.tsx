@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { brand, owners } from "@/lib/content";
 
@@ -123,6 +124,7 @@ export default function OwnerCTA() {
                   >
                     {status === "submitting" ? "Sending…" : "Request a call"}
                   </button>
+                  <p className="text-center text-xs text-[var(--muted)]">See our <Link href="/privacy" className="underline">Privacy Policy</Link>.</p>
                 </form>
               </>
             )}
