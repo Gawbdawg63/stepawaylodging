@@ -671,6 +671,27 @@ export const posts: BlogPost[] = [
       "However far south you wander, there's a warm home and a private hot tub waiting back in Lincoln City at the end of the day. Browse our homes and book direct at stepawaylodging.com for your next central Oregon coast adventure.",
     ],
   },
+  {
+    slug: "new-years-eve-oregon-coast-lincoln-city",
+    title: "New Year's Eve & Day on the Oregon Coast: A Lincoln City Guide",
+    date: "2026-12-28",
+    author: "Step Away Lodging",
+    excerpt:
+      "No ball drop, no crowds — just the surf, a warm house, and a quiet stretch of sand to start the year right. Here's how we'd spend New Year's Eve and Day in Lincoln City.",
+    cover: "photos/photo-03.jpg",
+    seoTitle: "New Year's Eve on the Oregon Coast: Lincoln City Guide",
+    seoDescription:
+      "Thinking about ringing in the New Year on the Oregon coast? A local's guide to spending New Year's Eve and Day in Lincoln City — beach walks, cozy nights in, and the winter whale migration.",
+    relatedHomes: ["heron-house", "ocean-peak-ridge"],
+    body: [
+      "There's a particular kind of New Year's Eve that only works on the Oregon coast. No countdown crowds, no finding parking downtown, no fighting for a cab at midnight — just the sound of the surf, a warm house, and as much or as little excitement as you want. For a lot of our guests, that's exactly the appeal of closing out the year in Lincoln City.",
+      "A word on fireworks first, since it comes up every year: personal fireworks aren't allowed on Oregon's public beaches, both for safety and to protect the shorebirds and wildlife that call the sand home. If a fireworks show is part of your tradition, plan on watching one at an organized community display rather than setting anything off on the beach yourself. The upside is that the coast gives you a different kind of show for free — Chinook Winds Casino Resort sits right on the sand in Lincoln City and typically keeps its restaurants, gaming floor, and entertainment going well into the evening, so you can ring in the new year with a nice dinner and a window on the waves without needing to go anywhere else.",
+      "Our favorite New Year's Eve plan, though, is the simple one: a bundled-up walk on the beach as the light fades, a good meal cooked in the kitchen back at the house, and a midnight toast from the hot tub with the ocean doing the work that fireworks usually do. It's quiet in the best way, and there's something fitting about watching the last waves of the old year roll in and the first ones of the new year roll out.",
+      "New Year's Day has its own small tradition worth keeping: the first beach walk of the year. Take it slow, let the cold air clear your head, and keep an eye on the water — late December sits right in the thick of the southbound gray whale migration, and a spout offshore is a pretty good omen to start twelve months on. Winter's big tides and storms also tend to rework the sand overnight, so the morning after a blow is prime time to turn up a fresh agate, a piece of driftwood, or a hand-blown glass float along the high-tide line.",
+      "It's worth knowing that the week spanning Christmas and New Year's is one of the most popular on the coast, so if a Lincoln City New Year's is on your calendar for next time, booking early makes all the difference. Rates the rest of winter settle back down, the crowds thin out, and the coast turns into one of the best-kept secrets of the year — we even have specials that run through the off-season for exactly that reason.",
+      "However you ring it in, every Step Away Lodging home comes with a private hot tub and a full kitchen, so the whole night — countdown, toast, and all — can happen without ever leaving the house. Browse our homes and book direct at stepawaylodging.com for your New Year's getaway on the Oregon coast.",
+    ],
+  },
 ];
 
 const nowDate = () => new Date();
