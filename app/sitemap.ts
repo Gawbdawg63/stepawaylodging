@@ -11,7 +11,7 @@ export const revalidate = 86400;
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = `https://${brand.domain}`;
   const now = new Date();
-  const staticPaths = ["", "/homes", "/specials", "/our-story", "/central-oregon", "/owners", "/list-your-home", "/events", "/blog", "/policies", "/privacy"];
+  const staticPaths = ["", "/homes", "/specials", "/our-story", "/central-oregon", "/owners", "/list-your-home", "/events", "/blog", "/policies"];
 
   const entry = (path: string, priority: number) => ({
     url: `${base}${path}`,
@@ -27,5 +27,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...properties.map((p) => entry(`/homes/${p.slug}`, 0.8)),
     ...events.map((e) => entry(`/events/${e.slug}`, 0.6)),
     ...publishedPosts.map((p) => entry(`/blog/${p.slug}`, 0.6)),
+    entry("/privacy", 0.2),
   ];
 }
