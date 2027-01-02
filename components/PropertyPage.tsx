@@ -145,6 +145,18 @@ export default async function PropertyPage({ property }: { property: Property })
         </section>
       )}
 
+      {/* PET POLICY — explicit note for homes that don't allow pets. */}
+      {property.petsAllowed === false && (
+        <section className="mx-auto max-w-6xl px-5 pb-6">
+          <div className="flex items-start gap-3 rounded-2xl border border-[var(--border)] bg-white px-5 py-4">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--sand)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" /></svg>
+            <p className="text-sm text-[var(--foreground)]/90">
+              <span className="font-semibold text-[var(--sea)]">Pets:</span> This home is not pet-friendly — pets are not permitted.
+            </p>
+          </div>
+        </section>
+      )}
+
       {/* PRICE + BOOK — OwnerRez homes get the live calendar + booking widget;
           monthly / inquiry-only homes get a rate table + inquiry form. */}
       {property.ownerRez ? (

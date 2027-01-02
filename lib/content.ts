@@ -132,6 +132,10 @@ export type Property = {
   card: string; // thumbnail path under /public for the homepage grid
   description: string[];
   stats: { sleeps: number; bedrooms: number; bathrooms: number };
+  // Pet policy. Set false to show an explicit "no pets" note on the page;
+  // omit for homes with no stated policy. Pet-friendly homes keep the
+  // "Pet-friendly" amenity (see the homepage pets FAQ).
+  petsAllowed?: boolean;
   highlights?: { icon: string; title: string; text: string }[];
   amenities?: string[];
   area?: { intro: string; things: { title: string; text: string }[] };
@@ -163,6 +167,7 @@ export const properties: Property[] = [
     slug: "ocean-peak-ridge",
     name: "Ocean Peak Ridge",
     location: "Olivia Beach · Lincoln City, OR",
+    petsAllowed: false,
     headline: "Three floors of coastal living with ocean views from every level — and a private hot tub.",
     blurb: "Three-level home with ocean views from every floor, a private hot tub, and multiple decks.",
     card: "homes/ocean-peak-ridge.jpg",
@@ -230,6 +235,7 @@ export const properties: Property[] = [
     slug: "searenity-now",
     name: "Searenity Now",
     location: "Olivia Beach · Lincoln City, OR",
+    petsAllowed: false,
     headline: "A Cape Cod–style coastal home with a private hot tub, community pool, and steps to the sand.",
     blurb: "Cape Cod–style home with a hot tub, community pool, and room for the whole family — steps from the beach.",
     card: "homes/searenity-now.jpg",
@@ -279,6 +285,7 @@ export const properties: Property[] = [
     slug: "heron-house",
     name: "Heron House",
     location: "Cutler City · Lincoln City, OR",
+    petsAllowed: false,
     headline: "A coastal home near Siletz Bay with water views, a private hot tub, two firepits, and included kayaks.",
     blurb: "Coastal home near Siletz Bay with water views, a private hot tub, kayaks, and room for 8.",
     card: "homes/heron-house.jpg",
